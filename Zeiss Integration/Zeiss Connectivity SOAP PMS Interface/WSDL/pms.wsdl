@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions targetNamespace="http://www.zeiss.com/rd/soap" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:tns="http://www.zeiss.com/rd/soap" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://www.zeiss.com/rd/soap/Imports">
+      <xsd:import schemaLocation="pms.xsd" namespace="http://www.zeiss.com/rd"/>
+      <xsd:import namespace="http://www.w3.org/2001/XMLSchema"/>
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IRDConnectivitySoap_GetPatientList_InputMessage">
+    <wsdl:part name="request" type="q1:GetPatientList" xmlns:q1="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_GetPatientList_OutputMessage">
+    <wsdl:part name="GetPatientListResult" type="q2:PatientList" xmlns:q2="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_GetPatient_InputMessage">
+    <wsdl:part name="request" type="q3:GetPatient" xmlns:q3="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_GetPatient_OutputMessage">
+    <wsdl:part name="GetPatientResult" type="q4:PersonData" xmlns:q4="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_SetPatient_InputMessage">
+    <wsdl:part name="request" type="q5:SetPatient" xmlns:q5="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_SetPatient_OutputMessage">
+    <wsdl:part name="SetPatientResult" type="q6:Identifier" xmlns:q6="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_AssociatePatient_InputMessage">
+    <wsdl:part name="request" type="q7:AssociatePatient" xmlns:q7="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_AssociatePatient_OutputMessage"/>
+  <wsdl:message name="IRDConnectivitySoap_DeletePatient_InputMessage">
+    <wsdl:part name="request" type="q8:DeletePatient" xmlns:q8="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_DeletePatient_OutputMessage"/>
+  <wsdl:message name="IRDConnectivitySoap_GetMeasurementList_InputMessage">
+    <wsdl:part name="request" type="q9:GetMeasurementList" xmlns:q9="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_GetMeasurementList_OutputMessage">
+    <wsdl:part name="GetMeasurementListResult" type="q10:MeasurementList" xmlns:q10="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_GetMeasurement_InputMessage">
+    <wsdl:part name="request" type="q11:GetMeasurement" xmlns:q11="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_GetMeasurement_OutputMessage">
+    <wsdl:part name="GetMeasurementResult" type="q12:Measurement" xmlns:q12="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_SetMeasurement_InputMessage">
+    <wsdl:part name="request" type="q13:SetMeasurement" xmlns:q13="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_SetMeasurement_OutputMessage">
+    <wsdl:part name="SetMeasurementResult" type="q14:Identifier" xmlns:q14="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_GetConsultationList_InputMessage">
+    <wsdl:part name="request" type="q15:GetConsultationList" xmlns:q15="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_GetConsultationList_OutputMessage">
+    <wsdl:part name="GetConsultationListResult" type="q16:ConsultationList" xmlns:q16="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_GetConsultation_InputMessage">
+    <wsdl:part name="request" type="q17:GetConsultation" xmlns:q17="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_GetConsultation_OutputMessage">
+    <wsdl:part name="GetConsultationResult" type="q18:Consultation" xmlns:q18="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_GetSupportedList_InputMessage">
+    <wsdl:part name="request" type="q19:GetSupportedList" xmlns:q19="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_GetSupportedList_OutputMessage">
+    <wsdl:part name="GetSupportedListResult" type="q20:SupportedList" xmlns:q20="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_IsSupported_InputMessage">
+    <wsdl:part name="request" type="q21:IsSupported" xmlns:q21="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_IsSupported_OutputMessage">
+    <wsdl:part name="IsSupportedResult" type="xsd:boolean"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_GetDeviceInfoList_InputMessage">
+    <wsdl:part name="request" type="q22:GetDeviceInfoList" xmlns:q22="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:message name="IRDConnectivitySoap_GetDeviceInfoList_OutputMessage">
+    <wsdl:part name="GetDeviceInfoListResult" type="q23:DeviceInfoList" xmlns:q23="http://www.zeiss.com/rd"/>
+  </wsdl:message>
+  <wsdl:portType name="IRDConnectivitySoap">
+    <wsdl:operation name="GetPatientList" parameterOrder="request">
+      <wsdl:input wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetPatientList" message="tns:IRDConnectivitySoap_GetPatientList_InputMessage"/>
+      <wsdl:output wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetPatientListResponse" message="tns:IRDConnectivitySoap_GetPatientList_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetPatient" parameterOrder="request">
+      <wsdl:input wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetPatient" message="tns:IRDConnectivitySoap_GetPatient_InputMessage"/>
+      <wsdl:output wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetPatientResponse" message="tns:IRDConnectivitySoap_GetPatient_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="SetPatient" parameterOrder="request">
+      <wsdl:input wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/SetPatient" message="tns:IRDConnectivitySoap_SetPatient_InputMessage"/>
+      <wsdl:output wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/SetPatientResponse" message="tns:IRDConnectivitySoap_SetPatient_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="AssociatePatient" parameterOrder="request">
+      <wsdl:input wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/AssociatePatient" message="tns:IRDConnectivitySoap_AssociatePatient_InputMessage"/>
+      <wsdl:output wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/AssociatePatientResponse" message="tns:IRDConnectivitySoap_AssociatePatient_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="DeletePatient" parameterOrder="request">
+      <wsdl:input wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/DeletePatient" message="tns:IRDConnectivitySoap_DeletePatient_InputMessage"/>
+      <wsdl:output wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/DeletePatientResponse" message="tns:IRDConnectivitySoap_DeletePatient_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetMeasurementList" parameterOrder="request">
+      <wsdl:input wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetMeasurementList" message="tns:IRDConnectivitySoap_GetMeasurementList_InputMessage"/>
+      <wsdl:output wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetMeasurementListResponse" message="tns:IRDConnectivitySoap_GetMeasurementList_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetMeasurement" parameterOrder="request">
+      <wsdl:input wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetMeasurement" message="tns:IRDConnectivitySoap_GetMeasurement_InputMessage"/>
+      <wsdl:output wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetMeasurementResponse" message="tns:IRDConnectivitySoap_GetMeasurement_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="SetMeasurement" parameterOrder="request">
+      <wsdl:input wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/SetMeasurement" message="tns:IRDConnectivitySoap_SetMeasurement_InputMessage"/>
+      <wsdl:output wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/SetMeasurementResponse" message="tns:IRDConnectivitySoap_SetMeasurement_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetConsultationList" parameterOrder="request">
+      <wsdl:input wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetConsultationList" message="tns:IRDConnectivitySoap_GetConsultationList_InputMessage"/>
+      <wsdl:output wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetConsultationListResponse" message="tns:IRDConnectivitySoap_GetConsultationList_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetConsultation" parameterOrder="request">
+      <wsdl:input wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetConsultation" message="tns:IRDConnectivitySoap_GetConsultation_InputMessage"/>
+      <wsdl:output wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetConsultationResponse" message="tns:IRDConnectivitySoap_GetConsultation_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetSupportedList" parameterOrder="request">
+      <wsdl:input wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetSupportedList" message="tns:IRDConnectivitySoap_GetSupportedList_InputMessage"/>
+      <wsdl:output wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetSupportedListResponse" message="tns:IRDConnectivitySoap_GetSupportedList_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="IsSupported" parameterOrder="request">
+      <wsdl:input wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/IsSupported" message="tns:IRDConnectivitySoap_IsSupported_InputMessage"/>
+      <wsdl:output wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/IsSupportedResponse" message="tns:IRDConnectivitySoap_IsSupported_OutputMessage"/>
+    </wsdl:operation>
+    <wsdl:operation name="GetDeviceInfoList" parameterOrder="request">
+      <wsdl:input wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetDeviceInfoList" message="tns:IRDConnectivitySoap_GetDeviceInfoList_InputMessage"/>
+      <wsdl:output wsaw:Action="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetDeviceInfoListResponse" message="tns:IRDConnectivitySoap_GetDeviceInfoList_OutputMessage"/>
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

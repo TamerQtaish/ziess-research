@@ -1,0 +1,485 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema elementFormDefault="qualified" targetNamespace="http://www.zeiss.com/rd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:tns="http://www.zeiss.com/rd">
+  <xs:complexType name="GetPatientList">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="patient" type="tns:PersonFilter"/>
+      <xs:element minOccurs="0" maxOccurs="1" default="false" name="activePatients" type="xs:boolean"/>
+      <xs:element minOccurs="0" maxOccurs="1" default="false" name="markedPatients" type="xs:boolean"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="issuer" type="tns:IssuerFilter"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="measurementContentFilter" type="tns:ArrayOfMeasurementContentFilterItem"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="measurementTimeInterval" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="consultationTimeInterval" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" default="0" name="startIndex" type="xs:int"/>
+      <xs:element minOccurs="0" maxOccurs="1" default="100" name="maximumNumber" type="xs:int"/>
+      <xs:element minOccurs="0" maxOccurs="1" default="FamilyGivenDoB" name="sortOrder" type="tns:PatientSortOrder"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="locale" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PersonFilter">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="idValue" type="tns:StringFilter"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="name" type="tns:PersonNameFilter"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="gender" type="tns:Gender"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="dateOfBirth" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="StringFilter">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute default="StartsWith" name="type" type="tns:StringFilterType"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:simpleType name="StringFilterType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Exact"/>
+      <xs:enumeration value="StartsWith"/>
+      <xs:enumeration value="Contains"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="PersonNameFilter">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="family" type="tns:StringFilter"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="given" type="tns:StringFilter"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="prefix" type="tns:StringFilter"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="suffix" type="tns:StringFilter"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="Gender">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Male"/>
+      <xs:enumeration value="Female"/>
+      <xs:enumeration value="Other"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="IssuerFilter">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="issuer" type="xs:string"/>
+      <xs:element minOccurs="1" maxOccurs="1" name="filter" type="tns:IssuerFilterFlag"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="IssuerFilterFlag">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="OnlyPatientsFromThisIssuer"/>
+      <xs:enumeration value="OnlyPatientsNotFromThisIssuer"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="ArrayOfMeasurementContentFilterItem">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="contentFilter" type="tns:MeasurementContentFilterItem"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MeasurementContentFilterItem">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="category" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="source" type="tns:MeasurementSource"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="deviceType" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="dataType" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="MeasurementSource">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Device"/>
+      <xs:enumeration value="PMS"/>
+      <xs:enumeration value="Manual"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="PatientSortOrder">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="FamilyGivenDoB"/>
+      <xs:enumeration value="GivenFamiliyDoB"/>
+      <xs:enumeration value="ActivationTimeStamp"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="PatientList">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="items" type="tns:ArrayOfPatientInfo"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="pageData" type="tns:PageData"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfPatientInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="item" type="tns:PatientInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PatientInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="patient" type="tns:Person"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="remark" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="appointedTime" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Person">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="id" type="tns:Identifier"/>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="name" type="tns:PersonName"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="gender" type="tns:Gender"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="dateOfBirth" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Identifier">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="issuer" type="xs:string"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="PersonName">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="family" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="given" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="prefix" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="suffix" type="xs:string"/>
+    </xs:sequence>
+    <xs:attribute default="Alphabetic" name="type" type="tns:PatientNameType"/>
+  </xs:complexType>
+  <xs:simpleType name="PatientNameType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Alphabetic"/>
+      <xs:enumeration value="Ideographic"/>
+      <xs:enumeration value="Phonetic"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="PageData">
+    <xs:sequence>
+      <xs:element minOccurs="1" maxOccurs="1" name="startIndex" type="xs:int"/>
+      <xs:element minOccurs="1" maxOccurs="1" name="nextIndex" type="xs:int"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="GetPatient">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="patientId" type="tns:Identifier"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="PersonData">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="patient" type="tns:Person"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="address" type="tns:Address"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="contact" type="tns:ContactInfo"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="remark" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Address">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="street" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="otherDesignation" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="city" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="stateOrProvince" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="zipOrPostalCode" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="country" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="otherGeographicDesignation" type="xs:string"/>
+    </xs:sequence>
+    <xs:attribute default="Home" name="type" type="tns:AddressType"/>
+  </xs:complexType>
+  <xs:simpleType name="AddressType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="CurrentOrTemporary"/>
+      <xs:enumeration value="FirmBusiness"/>
+      <xs:enumeration value="Home"/>
+      <xs:enumeration value="Mailing"/>
+      <xs:enumeration value="Office"/>
+      <xs:enumeration value="Permanent"/>
+      <xs:enumeration value="ResidenceAtBirth"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="ContactInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="phone" type="tns:Phone"/>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="eMail">
+        <xs:complexType>
+          <xs:simpleContent>
+            <xs:extension base="xs:string">
+              <xs:attribute default="Internet" name="type" type="tns:EmailType"/>
+            </xs:extension>
+          </xs:simpleContent>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Phone">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="countryCode" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="areaCityCode" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="phoneNumber" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="phoneExtension" type="xs:string"/>
+    </xs:sequence>
+    <xs:attribute default="PrimaryResidenceNumber" name="use" type="tns:TelecommunicationsUseCode"/>
+    <xs:attribute default="Telephone" name="equipment" type="tns:TelecommunicationsEquipmentType"/>
+  </xs:complexType>
+  <xs:simpleType name="TelecommunicationsUseCode">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="PrimaryResidenceNumber"/>
+      <xs:enumeration value="WorkNumber"/>
+      <xs:enumeration value="VacationHomeNumber"/>
+      <xs:enumeration value="OtherResidenceNumber"/>
+      <xs:enumeration value="AnsweringServiceNumber"/>
+      <xs:enumeration value="BeeperNumber"/>
+      <xs:enumeration value="EmergencyNumber"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="TelecommunicationsEquipmentType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Telephone"/>
+      <xs:enumeration value="CellularPhone"/>
+      <xs:enumeration value="Fax"/>
+      <xs:enumeration value="Modem"/>
+      <xs:enumeration value="Beeper"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:simpleType name="EmailType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Internet"/>
+      <xs:enumeration value="X.400"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="SetPatient">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="patient" type="tns:PersonData"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="appointedTime" type="xs:dateTime"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="AssociatePatient">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="patientId" type="tns:Identifier"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="additionalIds" type="tns:ArrayOfIdentifierEmpty"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfIdentifierEmpty">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="patientId" type="tns:IdentifierEmpty"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="IdentifierEmpty">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="issuer" type="xs:string"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+  <xs:complexType name="DeletePatient">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="patientId" type="tns:Identifier"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="GetMeasurementList">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="patientId" type="tns:Identifier"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="measurementContentFilter" type="tns:ArrayOfMeasurementContentFilterItem"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="measurementTimeInterval" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" default="0" name="startIndex" type="xs:int"/>
+      <xs:element minOccurs="0" maxOccurs="1" default="100" name="maximumNumber" type="xs:int"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MeasurementList">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="items" type="tns:ArrayOfMeasurementInfo"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="pageData" type="tns:PageData"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfMeasurementInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="item" type="tns:MeasurementInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MeasurementInfo">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:MeasurementHeader">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="datatypes" type="tns:ArrayOfString"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="MeasurementHeader">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="id" type="tns:Identifier"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="category" type="xs:string"/>
+      <xs:element minOccurs="1" maxOccurs="1" name="source" type="tns:MeasurementSource"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="device" type="tns:MeasurementDeviceInfo"/>
+      <xs:element minOccurs="1" maxOccurs="1" name="timestamp" type="xs:dateTime"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="operator" type="tns:Person"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="remark" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MeasurementDeviceInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="type" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="generation" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="name" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="version" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="Measurement">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:MeasurementHeader">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="data" type="tns:ArrayOfMeasurementData"/>
+          <xs:element minOccurs="0" maxOccurs="1" name="parents" type="tns:ArrayOfIdentifier"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfMeasurementData">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="data" type="tns:MeasurementData"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="MeasurementData">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="type" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="version" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="data" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfIdentifier">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="parentId" type="tns:Identifier"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfString">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="datatype" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="GetMeasurement">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="measurementId" type="tns:Identifier"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="dataTypes" type="tns:ArrayOfString1"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfString1">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="dataType" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SetMeasurement">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="patientId" type="tns:Identifier"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="measurement" type="tns:Measurement"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="GetConsultationList">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="patientId" type="tns:Identifier"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="consultationTimeInterval" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" default="0" name="startIndex" type="xs:int"/>
+      <xs:element minOccurs="0" maxOccurs="1" default="100" name="maximumNumber" type="xs:int"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ConsultationList">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="items" type="tns:ArrayOfConsultationInfo"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="pageData" type="tns:PageData"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfConsultationInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="item" type="tns:ConsultationInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ConsultationInfo">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ConsultationHeader"/>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="ConsultationHeader">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="id" type="tns:Identifier"/>
+      <xs:element minOccurs="1" maxOccurs="1" name="timestamp" type="xs:dateTime"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="name" type="xs:string"/>
+      <xs:element minOccurs="1" maxOccurs="1" name="orderStatus" type="tns:ConsultationOrderStatus"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:simpleType name="ConsultationOrderStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="None"/>
+      <xs:enumeration value="ShoppingBasket"/>
+      <xs:enumeration value="Ordered"/>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:complexType name="Consultation">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:ConsultationHeader">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="1" name="patientId" type="tns:Identifier"/>
+          <xs:element minOccurs="0" maxOccurs="1" name="orderId" type="xs:string"/>
+          <xs:element minOccurs="0" maxOccurs="1" name="measurements" type="tns:ArrayOfConsultationMeasurement"/>
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfConsultationMeasurement">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="measurement">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" maxOccurs="1" name="category" type="xs:string"/>
+            <xs:element minOccurs="0" maxOccurs="1" name="measurementId" type="tns:Identifier"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="GetConsultation">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="consultationId" type="tns:Identifier"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="GetSupportedList">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="feature" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SupportedList">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="items" type="tns:ArrayOfSupportedFeature"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfSupportedFeature">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="item" type="tns:SupportedFeature"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SupportedFeature">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="name" type="xs:string"/>
+      <xs:element minOccurs="1" maxOccurs="1" name="isSupported" type="xs:boolean"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="items" type="tns:ArrayOfSupportedSubFeature"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfSupportedSubFeature">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="item" type="tns:SupportedSubFeature"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="SupportedSubFeature">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="name" type="xs:string"/>
+      <xs:element minOccurs="1" maxOccurs="1" name="isSupported" type="xs:boolean"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="IsSupported">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="feature" type="xs:string"/>
+      <xs:element minOccurs="0" maxOccurs="1" name="subFeature" type="xs:string"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="GetDeviceInfoList"/>
+  <xs:complexType name="DeviceInfoList">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="1" name="items" type="tns:ArrayOfDeviceInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="ArrayOfDeviceInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="item" type="tns:DeviceInfo"/>
+    </xs:sequence>
+  </xs:complexType>
+  <xs:complexType name="DeviceInfo">
+    <xs:simpleContent>
+      <xs:extension base="xs:string">
+        <xs:attribute name="type" type="xs:string"/>
+      </xs:extension>
+    </xs:simpleContent>
+  </xs:complexType>
+</xs:schema>

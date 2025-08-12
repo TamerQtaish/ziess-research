@@ -1,0 +1,2091 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- edited with XMLSpy v2018 sp1 (x64) (http://www.altova.com) by Thomas Erdelyi (Carl Zeiss AG) -->
+<!-- Mit XMLSpy v2015 sp1 (x64) (http://www.altova.com) von Thomas Zühlsdorf (Carl Zeiss Vision GmbH) bearbeitet -->
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" elementFormDefault="qualified" attributeFormDefault="unqualified" version="1.6.1">
+	<xs:element name="b2bOptic">
+		<xs:annotation>
+			<xs:documentation>root element of messages in B2B communications by optical industries. Version 1.6.1</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:sequence>
+				<xs:element name="header" type="Header">
+					<xs:annotation>
+						<xs:documentation>Information concerning order parties, time stamps, etc.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="items">
+					<xs:annotation>
+						<xs:documentation>Container for all orders. It must be at least one item in items.</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:sequence>
+							<xs:element name="item" type="Item" maxOccurs="unbounded">
+								<xs:annotation>
+									<xs:documentation>An item is a single order</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+						</xs:sequence>
+					</xs:complexType>
+				</xs:element>
+				<xs:element name="experimental" type="xs:anyType" minOccurs="0" maxOccurs="unbounded">
+					<xs:annotation>
+						<xs:documentation>Not used by CZV</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:sequence>
+		</xs:complexType>
+	</xs:element>
+	<xs:simpleType name="AdditionRefractionMethod">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="FRONT"/>
+			<xs:enumeration value="BACK"/>
+			<xs:enumeration value="ASWORN"/>
+			<xs:enumeration value="PHOROPTER"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AngleDimension">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="DEG"/>
+			<xs:enumeration value="RAD"/>
+			<xs:enumeration value="MM"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ApplianceWeightUnity">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="PERCENT"/>
+			<xs:enumeration value="VALUE"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="BarcodeEncoding">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="GTIN13"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="BevelPosType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="AUTO"/>
+			<xs:enumeration value="FRONT"/>
+			<xs:enumeration value="BACK"/>
+			<xs:enumeration value="RELATION"/>
+			<xs:enumeration value="FRAMECURVATURE"/>
+			<xs:enumeration value="FRAMEBASE"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="BevelTypes">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="BEVEL"/>
+			<xs:enumeration value="BEVEL_T"/>
+			<xs:enumeration value="BEVEL_U"/>
+			<xs:enumeration value="BEVELSPORT"/>
+			<xs:enumeration value="FLAT"/>
+			<xs:enumeration value="GROOVED"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="BrandingOrder">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="MANUFACTURERDEFAULT"/>
+			<xs:enumeration value="YES"/>
+			<xs:enumeration value="NO"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ChamferIntensity">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="THIN"/>
+			<xs:enumeration value="MEDIUM"/>
+			<xs:enumeration value="LARGE"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ChamferPos">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="BOTH"/>
+			<xs:enumeration value="FRONT"/>
+			<xs:enumeration value="BACK"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CoatingTypes">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="COLOR"/>
+			<xs:enumeration value="UV"/>
+			<xs:enumeration value="ANTIREFLEX"/>
+			<xs:enumeration value="HARD"/>
+			<xs:enumeration value="CLEAN"/>
+			<xs:enumeration value="OTHER"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DominatEyeSide">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="RIGHT"/>
+			<xs:enumeration value="LEFT"/>
+			<xs:enumeration value="NONE"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="EdgingType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="NONE"/>
+			<xs:enumeration value="ROUGHING"/>
+			<xs:enumeration value="ONSHAPE"/>
+			<xs:enumeration value="GIVENFRAME"/>
+			<xs:enumeration value="ORDEREDFRAME"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="FittingPlace">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="MANUFACTURER"/>
+			<xs:enumeration value="LAB"/>
+			<xs:enumeration value="SHOP"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="FrameMaterials">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="METAL"/>
+			<xs:enumeration value="PLASTIC"/>
+			<xs:enumeration value="OPTYL"/>
+			<xs:enumeration value="NYLOR"/>
+			<xs:enumeration value="DRILLED"/>
+			<xs:enumeration value="SPECIAL"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Gender">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="MALE"/>
+			<xs:enumeration value="FEMALE"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="HeadTiltMagnitudes">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="LOW"/>
+			<xs:enumeration value="MEDIUM"/>
+			<xs:enumeration value="HIGH"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="HeightReferences">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="OVERBOX"/>
+			<xs:enumeration value="OVERSHAPE"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LightingContitions">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="PHOTOPIC"/>
+			<xs:enumeration value="MESOPIC"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MsgStates">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="NEW"/>
+			<xs:enumeration value="UPDATE"/>
+			<xs:enumeration value="CANCEL"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MsgSteps">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="CREATE"/>
+			<xs:enumeration value="TRANSFER"/>
+			<xs:enumeration value="RECEIPT"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MsgTypes">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="ORDER"/>
+			<xs:enumeration value="REQUEST"/>
+			<xs:enumeration value="CALCULATION"/>
+			<xs:enumeration value="VALIDATION"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="OCReferences">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="FAR"/>
+			<xs:enumeration value="NEAR"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ProgressionCodeType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="CCODE"/>
+			<xs:enumeration value="FRAMEFIT"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RCDReferences">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="CORNEA"/>
+			<xs:enumeration value="FRAME"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Roles">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="ORIGINATOR"/>
+			<xs:enumeration value="SUPPLIER"/>
+			<xs:enumeration value="SHIPTO"/>
+			<xs:enumeration value="CARRIER"/>
+			<xs:enumeration value="INVOICETO"/>
+			<xs:enumeration value="PAIDBY"/>
+			<xs:enumeration value="MANUFACTURER"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RxDataReferences">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="OBJECTIVE"/>
+			<xs:enumeration value="SUBJECTIVE"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Sides">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="RIGHT"/>
+			<xs:enumeration value="LEFT"/>
+			<xs:enumeration value="UNDEFINED"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SidesSimple">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="RIGHT"/>
+			<xs:enumeration value="LEFT"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SoftwareTypes">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="ORIGINATOR"/>
+			<xs:enumeration value="VERIFIER"/>
+			<xs:enumeration value="SENDER"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ThicknessReductionReferences">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="REDUCEWITHSHAPE"/>
+			<xs:enumeration value="REDUCEWITHSHAPETOROUND"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ThicknessReferences">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="CENTER"/>
+			<xs:enumeration value="EDGE"/>
+			<xs:enumeration value="DRILLHOLE"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ThinningPrismAutoType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="NONE"/>
+			<xs:enumeration value="OPTIMIZED"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TracerBinaryFormat">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="DLL BRIOT"/>
+			<xs:enumeration value="DVI"/>
+			<xs:enumeration value="GT3000"/>
+			<xs:enumeration value="MO1"/>
+			<xs:enumeration value="NIDEK"/>
+			<xs:enumeration value="OMA3.02"/>
+			<xs:enumeration value="PHI"/>
+			<xs:enumeration value="T4"/>
+			<xs:enumeration value="WECO"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TracerType">
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Hoya 3DFT"/>
+			<xs:enumeration value="Hoya GT1000"/>
+			<xs:enumeration value="Hoya GT3000"/>
+			<xs:enumeration value="Hoya GT3000 OMA"/>
+			<xs:enumeration value="Hoya UT1000"/>
+			<xs:enumeration value="Essilor Gamma"/>
+			<xs:enumeration value="Essilor PHI PCCOM"/>
+			<xs:enumeration value="Essilor PHI OMA"/>
+			<xs:enumeration value="Essilor Kappa PCCOM"/>
+			<xs:enumeration value="Essilor Kappa OMA"/>
+			<xs:enumeration value="National Optronics 4T"/>
+			<xs:enumeration value="Briot ScanfomNet I"/>
+			<xs:enumeration value="Briot ScanfomNet II"/>
+			<xs:enumeration value="Weco 3DFT+"/>
+			<xs:enumeration value="Weco Trace II"/>
+			<xs:enumeration value="Weco Trace III"/>
+			<xs:enumeration value="Nidek LT700"/>
+			<xs:enumeration value="Nidek LT900"/>
+			<xs:enumeration value="Nidek LT900 OMA"/>
+			<xs:enumeration value="Nidek LT1000"/>
+			<xs:enumeration value="Nidek LE1000"/>
+			<xs:enumeration value="Indo NDK"/>
+			<xs:enumeration value="Indo OMA"/>
+			<xs:enumeration value="Topcon FR50"/>
+			<xs:enumeration value="Takubomatic FD80"/>
+			<xs:enumeration value="Unknown"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:complexType name="Account">
+		<xs:sequence>
+			<xs:element name="id">
+				<xs:annotation>
+					<xs:documentation>Customer ID</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:string">
+							<xs:attribute name="memberShipID" type="xs:long" use="optional" default="1">
+								<xs:annotation>
+									<xs:documentation>CZ: For further use: Specify the membership-id to support different customerid´s for different brands.</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="name" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Name of customer</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="address" type="Address" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="contact" type="ContactInfo" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: used for consumer card</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Address">
+		<xs:sequence>
+			<xs:element name="addressLine" type="xs:string" minOccurs="0" maxOccurs="3"/>
+			<xs:element name="poBox" type="xs:string" minOccurs="0"/>
+			<xs:element name="city" type="xs:string" minOccurs="0"/>
+			<xs:element name="zip" type="xs:string" minOccurs="0"/>
+			<xs:element name="countryCode" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ApplianceWeight">
+		<xs:sequence>
+			<xs:element name="weightingNear" type="xs:float" minOccurs="0"/>
+			<xs:element name="weightingMiddle" type="xs:float" minOccurs="0"/>
+			<xs:element name="weightingFar" type="xs:float" minOccurs="0"/>
+			<xs:element name="determinationDesign" type="xs:integer" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="applianceWeightUnity" type="ApplianceWeightUnity" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="Bevel">
+		<xs:sequence>
+			<xs:element name="type" type="BevelTypes">
+				<xs:annotation>
+					<xs:documentation>Type of the bevel i.e. BEVEL, FLAT, GROOVED</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="position" minOccurs="0" maxOccurs="2">
+				<xs:annotation>
+					<xs:documentation>In case of FRONT, BACK:  (mm) distance to front/back.
+In case of RELATION: (%) front/back-dist.</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:float">
+							<xs:attribute name="posType" type="BevelPosType" use="optional" default="AUTO">
+								<xs:annotation>
+									<xs:documentation>i.e. AUTO, FRONT, BACK, RELATION. Default is AUTO</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+							<xs:attribute name="side" type="Sides" use="optional">
+								<xs:annotation>
+									<xs:documentation>Defines the side. i.e, RIGT, LEFT</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="grooveDepth" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="grooveWidth" type="xs:float" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Branding">
+		<xs:sequence>
+			<xs:element name="position" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:choice>
+						<xs:sequence>
+							<xs:element name="x" type="xs:float"/>
+							<xs:element name="y" type="xs:float"/>
+						</xs:sequence>
+						<xs:sequence>
+							<xs:element name="angle">
+								<xs:complexType>
+									<xs:simpleContent>
+										<xs:extension base="xs:float">
+											<xs:attribute name="dimension" type="AngleDimension" use="optional" default="DEG">
+												<xs:annotation>
+													<xs:documentation>i.e. DEG, RED or MM</xs:documentation>
+												</xs:annotation>
+											</xs:attribute>
+										</xs:extension>
+									</xs:simpleContent>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="radius" type="xs:float" minOccurs="0"/>
+						</xs:sequence>
+					</xs:choice>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="brandingOrder" type="BrandingOrder" use="optional" default="MANUFACTURERDEFAULT"/>
+	</xs:complexType>
+	<xs:complexType name="Centration">
+		<xs:sequence>
+			<xs:element name="monocularCentrationDistance" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Pupillary distance in mm: the distance between the centers of the pupils in each eye </xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:float">
+							<xs:attribute name="consideredPrism" type="xs:boolean" use="optional">
+								<xs:annotation>
+									<xs:documentation>CZ: currently ignored</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+							<xs:attribute name="reference" type="OCReferences" use="required">
+								<xs:annotation>
+									<xs:documentation>i.e, FAR, NEAR</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="height" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Fitting height in mm for bifocal glasses. </xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:float">
+							<xs:attribute name="consideredPrism" type="xs:boolean" use="optional">
+								<xs:annotation>
+									<xs:documentation>CZ: currently ignored</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+							<xs:attribute name="reference" type="OCReferences" use="required">
+								<xs:annotation>
+									<xs:documentation>For y in progressive lens, FAR is used as reference and for h in bifocal lens, NEAR is used as reference</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+							<xs:attribute name="referenceHeight" type="HeightReferences" use="required">
+								<xs:annotation>
+									<xs:documentation>i.e. OVERBOX (measured with respect to the box), OVERSHAPE  (measured with respect to the frame. Currently not supported)</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="backVertexDistance" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The distance in mm between the front surface of the eye (cornea) and the back surface of spectacle lens.</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:float">
+							<xs:attribute name="rxDataNeedRecalculation" type="xs:boolean" use="required">
+								<xs:annotation>
+									<xs:documentation>CZ: currently ignored</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="eyeRotationCenterDistance" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation> CZ: currently ignored. Center of rotation of the eye.</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:float">
+							<xs:attribute name="reference" type="RCDReferences" use="required"/>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Coating">
+		<xs:sequence>
+			<xs:element name="commercialCode" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Commercial code for Options e.g, Color, Coating</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="minIntensity" type="xs:integer" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="maxIntensity" type="xs:integer" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="colorName" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="coatingType" type="CoatingTypes" use="required">
+			<xs:annotation>
+				<xs:documentation>i.e. COLOR, ANTIREFLEX</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="ContactInfo">
+		<xs:sequence>
+			<xs:element name="title" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="firstName" type="xs:string" minOccurs="0"/>
+			<xs:element name="lastName" type="xs:string"/>
+			<xs:element name="phone" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="fax" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="eMail" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CPoint">
+		<xs:sequence>
+			<xs:element name="x" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Measurement of x in mm</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="y" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Measurement of y in mm</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="z" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Measurement of z in mm</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Curve">
+		<xs:sequence>
+			<xs:choice minOccurs="0">
+				<xs:element name="flat" type="xs:boolean">
+					<xs:annotation>
+						<xs:documentation>Flat lens</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="moreCurved" type="xs:boolean">
+					<xs:annotation>
+						<xs:documentation>Extra curved</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="baseCurve" type="xs:float">
+					<xs:annotation>
+						<xs:documentation>Base Curve (Requested)</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="planoConcave" type="xs:boolean">
+					<xs:annotation>
+						<xs:documentation>CZ: currently ignored</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="planoConvex" type="xs:boolean">
+					<xs:annotation>
+						<xs:documentation>CZ: currently ignored</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="biConcave" type="xs:boolean">
+					<xs:annotation>
+						<xs:documentation>CZ: currently ignored</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="biConvex" type="xs:boolean">
+					<xs:annotation>
+						<xs:documentation>CZ: currently ignored</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:choice>
+			<xs:element name="baseCurveDemoLens" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>baseCurveDemoLens</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Cylinder">
+		<xs:sequence>
+			<xs:element name="power" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Power of Cylinder</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="axis" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Axis of Cylinder</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Decentration">
+		<xs:choice>
+			<xs:sequence>
+				<xs:element name="length" type="xs:float">
+					<xs:annotation>
+						<xs:documentation>Must be the desiered value of decentration</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="direction" type="xs:integer">
+					<xs:annotation>
+						<xs:documentation>Direction / Base of decentration </xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:sequence>
+			<xs:sequence>
+				<xs:element name="horizontal" type="xs:float">
+					<xs:annotation>
+						<xs:documentation>CZ: Currently ignored. Use Length - direction indestead.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="vertical" type="xs:float">
+					<xs:annotation>
+						<xs:documentation>CZ: Currently ignored. Use Length - direction indestead.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:sequence>
+			<xs:sequence>
+				<xs:element name="hdec" type="xs:float">
+					<xs:annotation>
+						<xs:documentation>CZ: currently ignored</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:sequence>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="Diameter">
+		<xs:sequence>
+			<xs:element name="physical" type="xs:integer">
+				<xs:annotation>
+					<xs:documentation>Physical diameter. Used for ordered diameter. It must be in range between 1 and 99.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="optical" type="xs:integer" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Effective usable diameter. Only available if it's diferenct from physical diameter. It must be in range between 1 and 99.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:choice>
+				<xs:element name="elliptic" type="xs:boolean" default="false" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation>Basic shape of the glass is elliptic. When true, the glass is elliptic otherwise the glass is in rounded form</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="physicalVertical" type="xs:integer" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation>The height of glass when glass is rounded. In case of elliptic glass, the height is 10 MM less than the width. Currently ignored by CZ.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:choice>
+			<xs:element name="encoded" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>i.e. for Essilor's "commercial diameter". Currently not supported.
+</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DrillHoles">
+		<xs:choice>
+			<xs:element name="pDrillHole" maxOccurs="10">
+				<xs:annotation>
+					<xs:documentation>currently ignored. Use cDrillHole instead.</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="point" type="PPoint" maxOccurs="2"/>
+						<xs:element name="depth" type="xs:float" minOccurs="0"/>
+						<xs:element name="diameterHole" type="xs:float" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="cDrillHole" maxOccurs="10">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="point" type="CPoint" maxOccurs="2"/>
+						<xs:element name="depth" type="xs:float" minOccurs="0"/>
+						<xs:element name="diameterHole" type="xs:float" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="Edging">
+		<xs:sequence>
+			<xs:element name="bevel" type="Bevel">
+				<xs:annotation>
+					<xs:documentation>Process of cutting a lens and creating an angled edge or bevel hat fits into frame bevel. Use @type to define the type of bevel</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="polish" type="xs:boolean" default="false" minOccurs="0"/>
+			<xs:element name="drilling" type="xs:boolean" default="false" minOccurs="0"/>
+			<xs:element name="chamfer" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: Currently ignored</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="ChamferIntensity">
+							<xs:attribute name="position" type="ChamferPos" use="optional" default="BOTH"/>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="reTrace" type="xs:boolean" use="optional" default="false">
+			<xs:annotation>
+				<xs:documentation>CZ: currently ignored</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="edgingType" type="EdgingType" use="required">
+			<xs:annotation>
+				<xs:documentation>i.e. NONE, ONSHAPE (is defined as a remote edging system (FRS) or-der. RemoteEdging = true), GIVENFRAME (remote edging with frame following; set grinding on true in a frame)</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="Fitting">
+		<xs:sequence>
+			<xs:element name="place" type="FittingPlace"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Frame">
+		<xs:sequence>
+			<xs:element name="material" type="FrameMaterials">
+				<xs:annotation>
+					<xs:documentation>Material to be used i.e. METAL, PLASTIC, OPTYL(Currently not supported. If come up with the flag "OPTYL", handled as SPECIAL), NYLOR, DRILLED(Currently not supported. If come up with the flag "DRILLED", handled as SPECIAL), SPECIAL</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="manufacturer" type="xs:string" minOccurs="0"/>
+			<xs:element name="brand" type="xs:string" minOccurs="0"/>
+			<xs:element name="model" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Model number</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="size" type="FrameSize" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="color" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="commercialCode" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="shape" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:choice>
+							<xs:element name="catalog">
+								<xs:annotation>
+									<xs:documentation>CZ: currently ignored</xs:documentation>
+								</xs:annotation>
+								<xs:complexType>
+									<xs:sequence>
+										<xs:element name="shapeId" type="xs:string">
+											<xs:annotation>
+												<xs:documentation>Shape id from the catalog</xs:documentation>
+											</xs:annotation>
+										</xs:element>
+									</xs:sequence>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="explicit" maxOccurs="2">
+								<xs:annotation>
+									<xs:documentation>If explicit occurs once, data is assumed to belong to the right lens - no matter if there is only a right lens, only a left lens or two lenses in the document. If explicit occurs twice, the first occurence is assumed to belong to the right lens, the second to the left lens respectively - again no matter how many lenses are really contained in the document under pair/lens</xs:documentation>
+								</xs:annotation>
+								<xs:complexType mixed="false">
+									<xs:complexContent>
+										<xs:extension base="Shape">
+											<xs:attribute name="side" type="SidesSimple" use="required"/>
+										</xs:extension>
+									</xs:complexContent>
+								</xs:complexType>
+							</xs:element>
+							<xs:element name="tracerData" type="TracerData"/>
+						</xs:choice>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="boxWidth" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Measured box width for size transformations. Distance between the farthest horizental edges of the box</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="boxHeight" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>measured box height for size transfor-mations. Distance between the farthest vertical edges of the box</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="distanceBetweenLenses" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Measured dbl for calculation purposes</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="drillHoles" minOccurs="0" maxOccurs="2">
+				<xs:annotation>
+					<xs:documentation>If attribute side is UNDEFINED and drillHoles occurs only once, the drillhole values are mirrored from right to left side</xs:documentation>
+				</xs:annotation>
+				<xs:complexType mixed="false">
+					<xs:complexContent>
+						<xs:extension base="DrillHoles">
+							<xs:attribute name="side" type="Sides" use="required">
+								<xs:annotation>
+									<xs:documentation>i.e, RIGHT, LEFT</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:choice minOccurs="0">
+				<xs:element name="pantoscopicAngle">
+					<xs:annotation>
+						<xs:documentation>Angle formed by the inclination of the top of the lens outerwards from the face on a vertical plane</xs:documentation>
+					</xs:annotation>
+					<xs:complexType>
+						<xs:simpleContent>
+							<xs:extension base="xs:float">
+								<xs:attribute name="dimension" type="AngleDimension" use="optional" default="DEG">
+									<xs:annotation>
+										<xs:documentation>The measurment of the angel in DEG. Default is DEG</xs:documentation>
+									</xs:annotation>
+								</xs:attribute>
+							</xs:extension>
+						</xs:simpleContent>
+					</xs:complexType>
+				</xs:element>
+				<xs:sequence>
+					<xs:element name="pantoscopicAngleRight">
+						<xs:annotation>
+							<xs:documentation>The angle formed by the right frame front with the temple in the open position, as viewed from the side of the frame.</xs:documentation>
+						</xs:annotation>
+						<xs:complexType>
+							<xs:simpleContent>
+								<xs:extension base="xs:float">
+									<xs:attribute name="dimension" type="AngleDimension" use="optional" default="DEG">
+										<xs:annotation>
+											<xs:documentation>The measurment of the angel in DEG. </xs:documentation>
+										</xs:annotation>
+									</xs:attribute>
+								</xs:extension>
+							</xs:simpleContent>
+						</xs:complexType>
+					</xs:element>
+					<xs:element name="pantoscopicAngleLeft">
+						<xs:annotation>
+							<xs:documentation>The angle formed by the left frame front with the temple in the open position, as viewed from the side of the frame.</xs:documentation>
+						</xs:annotation>
+						<xs:complexType>
+							<xs:simpleContent>
+								<xs:extension base="xs:float">
+									<xs:attribute name="dimension" type="AngleDimension" use="optional" default="DEG">
+										<xs:annotation>
+											<xs:documentation>The measurment of the angel in DEG</xs:documentation>
+										</xs:annotation>
+									</xs:attribute>
+								</xs:extension>
+							</xs:simpleContent>
+						</xs:complexType>
+					</xs:element>
+				</xs:sequence>
+			</xs:choice>
+			<xs:element name="frameBowAngle" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The deflection angle of the spectacle frame indicates how much the frame is bent towards the face form the sides on the horizental plane. Currently ignored and not supported.</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:float">
+							<xs:attribute name="dimension" type="AngleDimension" use="optional" default="DEG">
+								<xs:annotation>
+									<xs:documentation>The measurment of the angel in DEG.  Default is 'DEG'</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="frameCurve" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="frameReferenceId" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="quantity" type="xs:integer" use="required">
+			<xs:annotation>
+				<xs:documentation>Number of frames</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="FrameSize">
+		<xs:sequence>
+			<xs:element name="width" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Width of the frame</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="height" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Height of the frame</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="bridge" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="templeLength" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GeometryType">
+		<xs:sequence>
+			<xs:element name="diameter" type="Diameter">
+				<xs:annotation>
+					<xs:documentation>Width of the lens, measured from the bridge.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="decentration" type="Decentration" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Decentration is the horizontal displacement of the optical center of the lens from the geometric center of the frame in order to position the optical center in front of the wearer's line of sight.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="waveFrontOptimisation" type="xs:boolean" default="false" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Must be set to true for i-Scription  Orders</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:choice>
+				<xs:sequence>
+					<xs:element name="thickness" minOccurs="0" maxOccurs="unbounded">
+						<xs:annotation>
+							<xs:documentation>Use @reference to define the type of thickness. e.g, CENTER, EDGE, DRILLHOLE</xs:documentation>
+						</xs:annotation>
+						<xs:complexType>
+							<xs:simpleContent>
+								<xs:extension base="xs:float">
+									<xs:attribute name="reference" type="ThicknessReferences" use="required">
+										<xs:annotation>
+											<xs:documentation>i.e, CENTER, EDGE, DRILLHOLE</xs:documentation>
+										</xs:annotation>
+									</xs:attribute>
+								</xs:extension>
+							</xs:simpleContent>
+						</xs:complexType>
+					</xs:element>
+					<xs:element name="thicknessReduction" default="false" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Optima: The edge and centre thickness visible in the frame is reduced</xs:documentation>
+						</xs:annotation>
+						<xs:complexType>
+							<xs:simpleContent>
+								<xs:extension base="xs:boolean">
+									<xs:attribute name="reference" type="ThicknessReductionReferences" use="required">
+										<xs:annotation>
+											<xs:documentation>Flag for Optima. Currenly not supported</xs:documentation>
+										</xs:annotation>
+									</xs:attribute>
+								</xs:extension>
+							</xs:simpleContent>
+						</xs:complexType>
+					</xs:element>
+				</xs:sequence>
+				<xs:element name="thicknessReductionThin" type="xs:boolean" default="false" minOccurs="0">
+					<xs:annotation>
+						<xs:documentation>Optima: The edge and centre thickness visible in the frame is reduced to a minimum</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:choice>
+			<xs:element name="thinningPrism" type="ThinningPrism" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The process of reducing overall thickness of the lens. If nothig is given in @auto and @value, then the order would be placed without Prism-thinning.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="curve" type="Curve" minOccurs="0"/>
+			<xs:element name="inset" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Offset of the near zone inwards or outwards. Used for lenses with variable insets</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="upset" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Offset of the near zone upwards or downwards. Used for lenses with variable  upsets. Curently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="designType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Use A for type BALANCED, B for type Near and C for type INTERMIDIATE</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="A"/>
+						<xs:enumeration value="B"/>
+						<xs:enumeration value="C"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:choice minOccurs="0">
+				<xs:element name="progressionLength" type="xs:float">
+					<xs:annotation>
+						<xs:documentation>CZ: currently ignored and not supported.
+</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:sequence>
+					<xs:element name="progressionFarVisionShiftDistance" type="xs:float" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>CZ: currently ignored</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="progressionNearVisionShiftDistance" type="xs:float">
+						<xs:annotation>
+							<xs:documentation>CZ: currently ignored</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="progressionMiddleVisionShiftDistance" type="xs:float" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>CZ: currently ignored</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:choice>
+			<xs:element name="progressionZoneCalculationType" type="xs:string" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Header">
+		<xs:sequence>
+			<xs:element name="customersOrderId" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="distributorsOrderId" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="timeStamps" type="TimeStamps" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Will be ignored and CZ will set its own TimeStamp</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="remark" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: Any comments or remarks are effectively ignored!</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="orderParties" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>CZ: at least one entry with @role ORIGINATOR should be present, unless present under items/parties; serves as default - if nothing is specified in items branch, these entries are used</xs:documentation>
+				</xs:annotation>
+				<xs:complexType mixed="false">
+					<xs:complexContent>
+						<xs:extension base="Account">
+							<xs:attribute name="role" type="Roles" use="required">
+								<xs:annotation>
+									<xs:documentation>i.e. ORIGINATOR, SHIPTO</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="software" type="Software" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Specify the client software</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="productCatalog" type="ProductCatalog" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="portalOrderId" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Retailer's order id. If a value is not set or is 0, the system will create a new order
+ and if a value is set and @msgState is "UPDATE", the system will update the order with the order id.
+</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="msgType" type="MsgTypes" use="optional" default="REQUEST">
+			<xs:annotation>
+				<xs:documentation>Defines the type of request. ORDER: order will be placed and forwarded immidiately. REQUEST: used for LOAD, STATUS and DELETE. CALCULATION: used for calculation and incomplete orders. When used in combination with msgState: NEW, the order will be saved in shoping cart and can be updated later. When used with msgState: UPDATE, the order will be updated</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="msgState" type="MsgStates" use="optional" default="NEW">
+			<xs:annotation>
+				<xs:documentation>Defienes the state of the request. If there is no state, 'NEW' will be used. NEW: used to placed a new order. UPDATE: used in combination with CACULATION to update the order</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="testIndicator" type="xs:boolean" use="optional" default="false">
+			<xs:annotation>
+				<xs:documentation>If set to true, the order will be tested and verified but will bot be saved. If successfully verified, a dummy id will be generated </xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="IProfilerData">
+		<xs:sequence>
+			<xs:element name="identification">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="id">
+							<xs:simpleType>
+								<xs:restriction base="xs:string">
+									<xs:minLength value="1"/>
+									<xs:maxLength value="50"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:element>
+						<xs:element name="timeStamp" type="xs:dateTime"/>
+						<xs:element name="counter" minOccurs="0">
+							<xs:simpleType>
+								<xs:restriction base="xs:int">
+									<xs:minInclusive value="0"/>
+								</xs:restriction>
+							</xs:simpleType>
+						</xs:element>
+						<xs:element name="device" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="deviceId">
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:minLength value="1"/>
+												<xs:maxLength value="50"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:element>
+									<xs:element name="softwareVersion">
+										<xs:simpleType>
+											<xs:restriction base="xs:string">
+												<xs:minLength value="1"/>
+												<xs:maxLength value="50"/>
+											</xs:restriction>
+										</xs:simpleType>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="result" type="IProfilerResult" maxOccurs="10">
+				<xs:annotation>
+					<xs:documentation>CZ: Currently not supported</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="pupilData" minOccurs="0" maxOccurs="4">
+				<xs:annotation>
+					<xs:documentation>CZ: Currently not supported</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="pupilDiameter" type="xs:float"/>
+						<xs:element name="pupilCenter">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="x" type="xs:float"/>
+									<xs:element name="y" type="xs:float"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+					<xs:attribute name="condition" type="LightingContitions" use="required"/>
+					<xs:attribute name="side" type="Sides" use="required"/>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="application" type="xs:integer" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: Currently not supported</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IProfilerMap">
+		<xs:sequence maxOccurs="unbounded">
+			<xs:element name="point">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="x" type="xs:float"/>
+						<xs:element name="y" type="xs:float"/>
+						<xs:element name="z" type="xs:float"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IProfilerResult">
+		<xs:sequence>
+			<xs:element name="autorefractorEye" type="RXDataTypeSimple"/>
+			<xs:element name="wavefrontEye">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="pupilCenter" minOccurs="0">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="x" type="xs:float"/>
+									<xs:element name="y" type="xs:float"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="zernikes" type="Zernikes"/>
+						<xs:element name="map" type="IProfilerMap" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="wavefrontCornea" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="vertexPosition">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="x" type="xs:float"/>
+									<xs:element name="y" type="xs:float"/>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="zernikes" type="Zernikes"/>
+						<xs:element name="map" type="IProfilerMap" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="objectDistanceMeasurement" type="xs:float" minOccurs="0"/>
+			<xs:element name="vertexDistanceReference" type="xs:float" minOccurs="0"/>
+		</xs:sequence>
+		<xs:attribute name="side" type="Sides" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="Item">
+		<xs:sequence>
+			<xs:element name="remark" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: Any comments or remarks are effectively ignored!</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="parties" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>If not given, defaults from header will be used.
+CZ: selection rules:
+@role ORIGINATOR will receive invoice if no @role INVOICETO is present. If no @role SHIPTO is present, the recipient of the invoice will also become recipient of the goods</xs:documentation>
+				</xs:annotation>
+				<xs:complexType mixed="false">
+					<xs:complexContent>
+						<xs:extension base="Account">
+							<xs:attribute name="role" type="Roles" use="required">
+								<xs:annotation>
+									<xs:documentation>i.e. ORIGINATOR, INVOICETO</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="referenceNo" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Buyer's job no. i.e. Commission</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="referenceText" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>i.e. buyer's commission
+CZ: currently ignored - use referenceNo also for textual references (commission)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="referenceBarcode" minOccurs="0">
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:string">
+							<xs:attribute name="encoding" type="BarcodeEncoding" use="required"/>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="requestedDate" type="xs:date" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: Currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="manufacturer" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>CZ: Currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:choice>
+				<xs:element name="pair" type="Pair"/>
+				<xs:element name="stockLens" type="StockLens">
+					<xs:annotation>
+						<xs:documentation>CZ: Currently ignored</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:choice>
+			<xs:element name="options" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: Currently ignored</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="insurance" type="xs:boolean" default="false" minOccurs="0"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="multiplePair" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>If a previously ordered lens is needed to be ordered again then use multiplePair. The order details will be taken from the  previously ordered lens (first lens). In @referenceNo, set the reference no. of prevously ordered lens.</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="referenceNo" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>Reference No. of the prreviously ordered lens. It will be used to get the order information for the same newly ordered lens</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="referenceCountNo" type="xs:integer" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>is obsolete. Use deliveryNoteId istead</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="deliveryNoteId" type="xs:integer" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>Delivery Note</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Lens">
+		<xs:sequence>
+			<xs:element name="commercialCode" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Lenscode or Edicode</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="remark" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: Currently not supported</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="ignoreFlags" type="xs:string" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:choice>
+				<xs:element name="rxData" type="RXDataType">
+					<xs:annotation>
+						<xs:documentation>Refraction Data</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="rxDataFn" type="RXDataTypeFarNear" maxOccurs="2">
+					<xs:annotation>
+						<xs:documentation>CZ: currently ignored</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:choice>
+			<xs:element name="coating" type="Coating" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Definies of tinting, coating etc. When seleced @coatingType must be specified. </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="centration" type="Centration" minOccurs="0"/>
+			<xs:element name="geometry" type="GeometryType">
+				<xs:annotation>
+					<xs:documentation>Includes the ordered diameter value</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="options" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Aditional technical data</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:choice minOccurs="0">
+							<xs:element name="occlusion" type="xs:boolean">
+								<xs:annotation>
+									<xs:documentation>Matting; the front surface of lens is only roughened, the outline of the eye can still be seen from the outside - unlike frosted lenses.</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+							<xs:element name="frosted" type="xs:boolean">
+								<xs:annotation>
+									<xs:documentation>Matting; the front surface can be frosted to cover an eye which a patient does not want to be visible for cosmetic or other reasons</xs:documentation>
+								</xs:annotation>
+							</xs:element>
+						</xs:choice>
+						<xs:element name="slabOff" type="xs:boolean" default="false" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>A technique in which the base-up prism is ground on half the lens in either the most minus or least plus lens. It looks as if a “slab” or section of the lens has been removed. Can occur on every lens in b2bOptic</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="frameFit" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Length of pregressive channel</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:float">
+							<xs:attribute name="progressionCodeType" type="ProgressionCodeType" default="FRAMEFIT">
+								<xs:annotation>
+									<xs:documentation>CCODE is used for Synchrony brand and FRAMEFIT for Zeiss brand</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="engraving" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The markings to be engraved on the lens</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="branding" type="Branding" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Branding like 'Z' or Shield</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="experimental" type="xs:anyType" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="side" type="Sides" use="required">
+			<xs:annotation>
+				<xs:documentation>Defines the side of the lense. i.e. RIGHT, LEFT</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="balancingLens" type="xs:boolean" use="optional" default="false">
+			<xs:annotation>
+				<xs:documentation>A lens of similar type (matching bifocal in the case of lined bifocals) or just single vision, without a specific foci, that is close enough in power to "balance" the appearance of the other lens</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="virtualLens" type="xs:boolean" use="optional" default="false">
+			<xs:annotation>
+				<xs:documentation>Lens used only for calculation in the case of single lens order.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="Pair">
+		<xs:sequence>
+			<xs:element name="patient" type="Patient" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>At least one entry with @role ORIGINATOR or INVOICETO should be present, unless present under items/parties; serves as default - if nothing is specified in items branch, these entries are used. </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="lens" minOccurs="0" maxOccurs="2">
+				<xs:annotation>
+					<xs:documentation>Lens to be ordered</xs:documentation>
+				</xs:annotation>
+				<xs:complexType mixed="false">
+					<xs:complexContent>
+						<xs:extension base="Lens">
+							<xs:attribute name="quantity" type="xs:integer" use="required">
+								<xs:annotation>
+									<xs:documentation>The number of lenses to be ordered</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:complexContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="frame" type="Frame" minOccurs="0"/>
+			<xs:element name="edging" type="Edging" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The mounting of lenses in a frame is a little-known stage which requires leading-edge technology. This operation results in lenses which fit the shape and frame to perfection. </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="fitting" type="Fitting" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="remark" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="thicknessMatching" type="xs:boolean" default="false" minOccurs="0"/>
+			<xs:element name="weightMatching" type="xs:boolean" default="false" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: Currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="prismMatching" type="xs:boolean" default="false" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: Currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="baseMatching" type="xs:boolean" default="false" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: Currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Patient" mixed="false">
+		<xs:complexContent>
+			<xs:extension base="Account">
+				<xs:sequence minOccurs="0">
+					<xs:element name="mailAllowed" type="xs:boolean" default="false" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>CZ: Currently not supported</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="gender" type="Gender" minOccurs="0"/>
+					<xs:element name="dateOfBirth" type="xs:date" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>CZ: Currently not supported</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:sequence minOccurs="0">
+						<xs:element name="interpupillaryDistanceRight" type="xs:float">
+							<xs:annotation>
+								<xs:documentation>PD right. CZ: Currently not supported</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="interpupillaryDistanceLeft" type="xs:float">
+							<xs:annotation>
+								<xs:documentation>PD left. CZ: Currently not supported</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+					<xs:element name="nearObjectDistance" type="xs:float" minOccurs="0"/>
+					<xs:element name="middleObjectDistance" type="xs:float" minOccurs="0"/>
+					<xs:element name="farObjectDistance" type="xs:float" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>CZ: Currently not supported</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="nearRefractionDistance" type="xs:float" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>CZ: Currently not supported</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="additionRefractionMethod" type="AdditionRefractionMethod" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>CZ: Currently not supported</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:sequence minOccurs="0">
+						<xs:element name="backVertexDistanceRefractionRight" type="xs:float">
+							<xs:annotation>
+								<xs:documentation>HSA of refraction glass. CZ: Currently not supported</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="backVertexDistanceRefractionLeft" type="xs:float">
+							<xs:annotation>
+								<xs:documentation>HSA of refraction glass. CZ: Currently not supported</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+					<xs:element name="iProfilerData" type="IProfilerData" minOccurs="0"/>
+					<xs:choice minOccurs="0">
+						<xs:element name="headTilt" type="xs:float">
+							<xs:annotation>
+								<xs:documentation>CZ: Currently not supported</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="headTiltMagnitude" type="HeadTiltMagnitudes">
+							<xs:annotation>
+								<xs:documentation>CZ: Currently not supported</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:choice>
+					<xs:element name="ipseo" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>CZ: Currently not supported</xs:documentation>
+						</xs:annotation>
+						<xs:complexType>
+							<xs:sequence>
+								<xs:element name="he" type="xs:float"/>
+								<xs:element name="st" type="xs:float"/>
+							</xs:sequence>
+						</xs:complexType>
+					</xs:element>
+					<xs:element name="headCape" type="xs:float" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>CZ: Currently not supported</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="applianceWeight" type="ApplianceWeight" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>CZ: Currently not supported</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="dominantEye" type="DominatEyeSide" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>CZ: Currently not supported</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="PPoint">
+		<xs:sequence>
+			<xs:element name="angle">
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:float">
+							<xs:attribute name="dimension" type="AngleDimension" use="optional" default="DEG">
+								<xs:annotation>
+									<xs:documentation>CZ: only DEG is supported</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="radius" type="xs:float"/>
+			<xs:element name="z" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Prism">
+		<xs:sequence>
+			<xs:element name="power" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Power of Prism</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="base" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Base of Prism. </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ProductCatalog">
+		<xs:sequence>
+			<xs:element name="name">
+				<xs:annotation>
+					<xs:documentation>i.e. "IPRO STANDARD"
+CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:string">
+						<xs:enumeration value="czv"/>
+						<xs:enumeration value="sf4"/>
+						<xs:enumeration value="sf6"/>
+						<xs:enumeration value="optimeyes"/>
+						<xs:enumeration value="euronet"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="release" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>when was the catalogue released or a release-version
+CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="RXDataType">
+		<xs:sequence>
+			<xs:element name="sphere" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Part of Refraction. The curve of Lens. Higher power curve would form a smaller shpere and smaller radius and a lower power shpere would form bigger sphere </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="cylinder" type="Cylinder" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Part of Refraction (Optional). If Cylider is selected, then the axis must also be given. Can be used in combination with sphere to form compund lens</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="addition" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Additional correction for near vision. Only applicable to progressive, bifocal and trifocal lenses. Min 0.25</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="prism" type="Prism" minOccurs="0" maxOccurs="2">
+				<xs:annotation>
+					<xs:documentation>If prism is selected then Base of Prism mus also be given.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="RXDataType4SL">
+		<xs:sequence>
+			<xs:element name="sphere" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Part of Refraction. The curve of Lens. Higher power curve would form a smaller shpere and smaller radius and a lower power shpere would form bigger sphere </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="cylinder" type="Cylinder" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Part of Refraction (Optional). If Cylider is selected, then the axis must also be given. Can be used in combination with sphere to form compund lens</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="addition" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Additional correction for near vision. Only applicable to progressive, bifocal and trifocal lenses</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="RXDataTypeFarNear">
+		<xs:sequence>
+			<xs:element name="far" type="RXDataTypeFn">
+				<xs:annotation>
+					<xs:documentation>Hight of the centering point. Used with single and multifocal glasses.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="near" type="RXDataTypeFn">
+				<xs:annotation>
+					<xs:documentation>Used with Bifocal and Trifocal galsses</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="reference" type="RxDataReferences" use="required">
+			<xs:annotation>
+				<xs:documentation>Commission</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="RXDataTypeFn">
+		<xs:sequence>
+			<xs:element name="sphere" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Part of Refraction. The curve of Lens. Higher power curve would form a smaller shpere and smaller radius and a lower power shpere would form bigger sphere </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="cylinder" type="Cylinder" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Part of Refraction (Optional). If Cylider is selected, then the axis must also be given. Can be used in combination with sphere to form compund lens</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="prism" type="Prism" minOccurs="0" maxOccurs="2">
+				<xs:annotation>
+					<xs:documentation>If prism is selected then Base of Prism mus also be given.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="RXDataTypeSimple">
+		<xs:sequence>
+			<xs:element name="sphere" type="xs:float"/>
+			<xs:element name="cylinder" type="Cylinder" minOccurs="0"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Shape">
+		<xs:sequence>
+			<xs:element name="points">
+				<xs:annotation>
+					<xs:documentation>Pollar coordinates</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:choice>
+						<xs:element name="pPoints" type="PPoint" minOccurs="18" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation>Pollar coordinates with angle  and radius</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="cPoints" type="CPoint" minOccurs="18" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation>CZ: currently ignored</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:choice>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Software">
+		<xs:sequence>
+			<xs:element name="name" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Name of the client software</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="version" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Version of the client software</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="typeOf" type="SoftwareTypes" use="required">
+			<xs:annotation>
+				<xs:documentation>ORIGINATOR, SENDER</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="StockLens">
+		<xs:sequence>
+			<xs:element name="commercialCode" type="xs:string"/>
+			<xs:element name="rxData" type="RXDataType4SL">
+				<xs:annotation>
+					<xs:documentation>Refraction data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="coating" type="Coating" minOccurs="0" maxOccurs="unbounded"/>
+			<xs:element name="diameter" type="Diameter"/>
+		</xs:sequence>
+		<xs:attribute name="quantity" type="xs:integer" use="required"/>
+		<xs:attribute name="side" type="Sides" use="required"/>
+	</xs:complexType>
+	<xs:complexType name="ThinningPrism">
+		<xs:choice>
+			<xs:element name="auto" type="ThinningPrismAutoType">
+				<xs:annotation>
+					<xs:documentation>Use NONE when thinning prism should not be performed. Use OPTIMIZED for automatic optimization</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="value" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>The specified value of the prism. Currently not supported</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="TimeStamps">
+		<xs:sequence>
+			<xs:element name="dateTime">
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:dateTime">
+							<xs:attribute name="step" type="MsgSteps" use="required">
+								<xs:annotation>
+									<xs:documentation>CREATE: specifies the time stamp when the order was placed</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TracerData">
+		<xs:sequence>
+			<xs:element name="tracerType" type="TracerType">
+				<xs:annotation>
+					<xs:documentation>The type of the tracer device used to calculate the coordinated of frame. e.g, "Scanform Net 2","Phi".</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="tracerVersion" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>The version of the tracer</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="tracerID" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>CZ: currently ignored</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="binaries">
+				<xs:annotation>
+					<xs:documentation>The Polar coordiates of lens calculated by tracer in form of binary data</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:hexBinary">
+							<xs:attribute name="format" type="TracerBinaryFormat" use="required">
+								<xs:annotation>
+									<xs:documentation>i.e. DLL BRIOT, GT3000, NIDEK, OMA3.02, PHI, WECO </xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="adjustion" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>General size adjustion parameter. Size correction in the Nidek data set.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Zernikes">
+		<xs:choice>
+			<xs:element name="zernikes7" type="Zernikes7"/>
+			<xs:element name="zernikes8" type="Zernikes8"/>
+			<xs:element name="zernikes9" type="Zernikes9"/>
+			<xs:element name="zernikes10" type="Zernikes10"/>
+			<xs:element name="zernikes11" type="Zernikes11"/>
+			<xs:element name="zernikes12" type="Zernikes12"/>
+		</xs:choice>
+	</xs:complexType>
+	<xs:complexType name="Zernikes10" mixed="false">
+		<xs:complexContent>
+			<xs:extension base="Zernikes9">
+				<xs:sequence>
+					<xs:element name="z_10_M10" type="xs:float"/>
+					<xs:element name="z_10_M8" type="xs:float"/>
+					<xs:element name="z_10_M6" type="xs:float"/>
+					<xs:element name="z_10_M4" type="xs:float"/>
+					<xs:element name="z_10_M2" type="xs:float"/>
+					<xs:element name="z_10_0" type="xs:float"/>
+					<xs:element name="z_10_2" type="xs:float"/>
+					<xs:element name="z_10_4" type="xs:float"/>
+					<xs:element name="z_10_6" type="xs:float"/>
+					<xs:element name="z_10_8" type="xs:float"/>
+					<xs:element name="z_10_10" type="xs:float"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="Zernikes11" mixed="false">
+		<xs:complexContent>
+			<xs:extension base="Zernikes10">
+				<xs:sequence>
+					<xs:element name="z_11_M11" type="xs:float"/>
+					<xs:element name="z_11_M9" type="xs:float"/>
+					<xs:element name="z_11_M7" type="xs:float"/>
+					<xs:element name="z_11_M5" type="xs:float"/>
+					<xs:element name="z_11_M3" type="xs:float"/>
+					<xs:element name="z_11_M1" type="xs:float"/>
+					<xs:element name="z_11_1" type="xs:float"/>
+					<xs:element name="z_11_3" type="xs:float"/>
+					<xs:element name="z_11_5" type="xs:float"/>
+					<xs:element name="z_11_7" type="xs:float"/>
+					<xs:element name="z_11_9" type="xs:float"/>
+					<xs:element name="z_11_11" type="xs:float"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="Zernikes12" mixed="false">
+		<xs:complexContent>
+			<xs:extension base="Zernikes11">
+				<xs:sequence>
+					<xs:element name="z_12_M12" type="xs:float"/>
+					<xs:element name="z_12_M10" type="xs:float"/>
+					<xs:element name="z_12_M8" type="xs:float"/>
+					<xs:element name="z_12_M6" type="xs:float"/>
+					<xs:element name="z_12_M4" type="xs:float"/>
+					<xs:element name="z_12_M2" type="xs:float"/>
+					<xs:element name="z_12_0" type="xs:float"/>
+					<xs:element name="z_12_2" type="xs:float"/>
+					<xs:element name="z_12_4" type="xs:float"/>
+					<xs:element name="z_12_6" type="xs:float"/>
+					<xs:element name="z_12_8" type="xs:float"/>
+					<xs:element name="z_12_10" type="xs:float"/>
+					<xs:element name="z_12_12" type="xs:float"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="Zernikes7">
+		<xs:sequence>
+			<xs:element name="pupilDiameter" type="xs:float"/>
+			<xs:element name="z_0_0" type="xs:float"/>
+			<xs:element name="z_1_M1" type="xs:float"/>
+			<xs:element name="z_1_1" type="xs:float"/>
+			<xs:element name="z_2_M2" type="xs:float"/>
+			<xs:element name="z_2_0" type="xs:float"/>
+			<xs:element name="z_2_2" type="xs:float"/>
+			<xs:element name="z_3_M3" type="xs:float"/>
+			<xs:element name="z_3_M1" type="xs:float"/>
+			<xs:element name="z_3_1" type="xs:float"/>
+			<xs:element name="z_3_3" type="xs:float"/>
+			<xs:element name="z_4_M4" type="xs:float"/>
+			<xs:element name="z_4_M2" type="xs:float"/>
+			<xs:element name="z_4_0" type="xs:float"/>
+			<xs:element name="z_4_2" type="xs:float"/>
+			<xs:element name="z_4_4" type="xs:float"/>
+			<xs:element name="z_5_M5" type="xs:float"/>
+			<xs:element name="z_5_M3" type="xs:float"/>
+			<xs:element name="z_5_M1" type="xs:float"/>
+			<xs:element name="z_5_1" type="xs:float"/>
+			<xs:element name="z_5_3" type="xs:float"/>
+			<xs:element name="z_5_5" type="xs:float"/>
+			<xs:element name="z_6_M6" type="xs:float"/>
+			<xs:element name="z_6_M4" type="xs:float"/>
+			<xs:element name="z_6_M2" type="xs:float"/>
+			<xs:element name="z_6_0" type="xs:float"/>
+			<xs:element name="z_6_2" type="xs:float"/>
+			<xs:element name="z_6_4" type="xs:float"/>
+			<xs:element name="z_6_6" type="xs:float"/>
+			<xs:element name="z_7_M7" type="xs:float"/>
+			<xs:element name="z_7_M5" type="xs:float"/>
+			<xs:element name="z_7_M3" type="xs:float"/>
+			<xs:element name="z_7_M1" type="xs:float"/>
+			<xs:element name="z_7_1" type="xs:float"/>
+			<xs:element name="z_7_3" type="xs:float"/>
+			<xs:element name="z_7_5" type="xs:float"/>
+			<xs:element name="z_7_7" type="xs:float"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Zernikes8" mixed="false">
+		<xs:complexContent>
+			<xs:extension base="Zernikes7">
+				<xs:sequence>
+					<xs:element name="z_8_M8" type="xs:float"/>
+					<xs:element name="z_8_M6" type="xs:float"/>
+					<xs:element name="z_8_M4" type="xs:float"/>
+					<xs:element name="z_8_M2" type="xs:float"/>
+					<xs:element name="z_8_0" type="xs:float"/>
+					<xs:element name="z_8_2" type="xs:float"/>
+					<xs:element name="z_8_4" type="xs:float"/>
+					<xs:element name="z_8_6" type="xs:float"/>
+					<xs:element name="z_8_8" type="xs:float"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="Zernikes9" mixed="false">
+		<xs:complexContent>
+			<xs:extension base="Zernikes8">
+				<xs:sequence>
+					<xs:element name="z_9_M9" type="xs:float"/>
+					<xs:element name="z_9_M7" type="xs:float"/>
+					<xs:element name="z_9_M5" type="xs:float"/>
+					<xs:element name="z_9_M3" type="xs:float"/>
+					<xs:element name="z_9_M1" type="xs:float"/>
+					<xs:element name="z_9_1" type="xs:float"/>
+					<xs:element name="z_9_3" type="xs:float"/>
+					<xs:element name="z_9_5" type="xs:float"/>
+					<xs:element name="z_9_7" type="xs:float"/>
+					<xs:element name="z_9_9" type="xs:float"/>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+</xs:schema>

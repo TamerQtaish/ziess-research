@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<wsdl:definitions name="PmsSoapService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:tns="http://tempuri.org/" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:i0="http://www.zeiss.com/rd/soap" xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata">
+  <wsdl:import namespace="http://www.zeiss.com/rd/soap" location="pms.wsdl"/>
+  <wsdl:types/>
+  <wsdl:binding name="BasicHttpBinding_IRDConnectivitySoap" type="i0:IRDConnectivitySoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" style="rpc"/>
+    <wsdl:operation name="GetPatientList">
+      <soap:operation soapAction="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetPatientList" style="rpc"/>
+      <wsdl:input>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPatient">
+      <soap:operation soapAction="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetPatient" style="rpc"/>
+      <wsdl:input>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetPatient">
+      <soap:operation soapAction="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/SetPatient" style="rpc"/>
+      <wsdl:input>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AssociatePatient">
+      <soap:operation soapAction="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/AssociatePatient" style="rpc"/>
+      <wsdl:input>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeletePatient">
+      <soap:operation soapAction="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/DeletePatient" style="rpc"/>
+      <wsdl:input>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMeasurementList">
+      <soap:operation soapAction="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetMeasurementList" style="rpc"/>
+      <wsdl:input>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetMeasurement">
+      <soap:operation soapAction="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetMeasurement" style="rpc"/>
+      <wsdl:input>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SetMeasurement">
+      <soap:operation soapAction="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/SetMeasurement" style="rpc"/>
+      <wsdl:input>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetConsultationList">
+      <soap:operation soapAction="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetConsultationList" style="rpc"/>
+      <wsdl:input>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetConsultation">
+      <soap:operation soapAction="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetConsultation" style="rpc"/>
+      <wsdl:input>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSupportedList">
+      <soap:operation soapAction="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetSupportedList" style="rpc"/>
+      <wsdl:input>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsSupported">
+      <soap:operation soapAction="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/IsSupported" style="rpc"/>
+      <wsdl:input>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetDeviceInfoList">
+      <soap:operation soapAction="http://www.zeiss.com/rd/soap/IRDConnectivitySoap/GetDeviceInfoList" style="rpc"/>
+      <wsdl:input>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" namespace="http://www.zeiss.com/rd/soap"/>
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="PmsSoapService">
+    <wsdl:port name="BasicHttpBinding_IRDConnectivitySoap" binding="tns:BasicHttpBinding_IRDConnectivitySoap">
+      <soap:address location="http://10.2.50.155:50000/pms"/>
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

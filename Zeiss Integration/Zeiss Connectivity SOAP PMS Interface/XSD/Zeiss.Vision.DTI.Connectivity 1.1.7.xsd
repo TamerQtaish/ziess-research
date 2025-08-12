@@ -1,0 +1,3858 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Mit XMLSpy v2014 rel. 2 (x64) (http://www.altova.com) von Peter Johann Haas (Carl Zeiss Vision GmbH) bearbeitet -->
+<xs:schema xmlns="http://www.zeiss.com/rd" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:altova="http://www.altova.com/xml-schema-extensions" targetNamespace="http://www.zeiss.com/rd" elementFormDefault="qualified" attributeFormDefault="unqualified" blockDefault="#all" version="1.1.7">
+	<xs:element name="associatePatient" type="AssociatePatient">
+		<xs:annotation>
+			<xs:documentation>Request: AssociatePatient</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="centration" type="Centration">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Centration (lens group specific centration data)</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="centrationLens" type="CentrationLens">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Lens-specific data in centration</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="centrationRaw" type="Centration">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Centration</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="consultation" type="Consultation">
+		<xs:annotation>
+			<xs:documentation>Response: GetConsultation</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="consultationList" type="ConsultationList">
+		<xs:annotation>
+			<xs:documentation>Response: GetConsultationList</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="deletePatient" type="DeletePatient">
+		<xs:annotation>
+			<xs:documentation>Request: DeletePatient</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="deviceInfoList" type="DeviceInfoList">
+		<xs:annotation>
+			<xs:documentation>Response: GetDeviceInfoList</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="deviceSpecificData">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Container for device specific data</xs:documentation>
+		</xs:annotation>
+		<xs:complexType>
+			<xs:choice>
+				<xs:element name="VISUREF500" type="VISUREF500"/>
+			</xs:choice>
+		</xs:complexType>
+	</xs:element>
+	<xs:element name="frame" type="Frame">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Frame</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="getConsultation" type="GetConsultation">
+		<xs:annotation>
+			<xs:documentation>Request: GetConsultation</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="getConsultationList" type="GetConsultationList">
+		<xs:annotation>
+			<xs:documentation>Request: GetConsultationList</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="getConsultationMeasurement" type="GetConsultationMeasurement">
+		<xs:annotation>
+			<xs:documentation>Request: GetConsultationMeasurement</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="getDeviceInfoList" type="GetDeviceInfoList">
+		<xs:annotation>
+			<xs:documentation>Request: GetDeviceInfoList</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="getiScription" type="GetiScription">
+		<xs:annotation>
+			<xs:documentation>Request: GetiScription</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="getMeasurement" type="GetMeasurement">
+		<xs:annotation>
+			<xs:documentation>Request: GetMeasurement</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="getMeasurementList" type="GetMeasurementList">
+		<xs:annotation>
+			<xs:documentation>Request: GetMeasurementList</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="getPatient" type="GetPatient">
+		<xs:annotation>
+			<xs:documentation>Request: GetPatient</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="getPatientList" type="GetPatientList">
+		<xs:annotation>
+			<xs:documentation>Request: GetPatientList</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="getSupportedList" type="GetSupportedList">
+		<xs:annotation>
+			<xs:documentation>Request: GetSupportedList</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="iScriptionResults" type="IScriptionResults">
+		<xs:annotation>
+			<xs:documentation>Response: GetiScription</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="isSupported" type="IsSupported">
+		<xs:annotation>
+			<xs:documentation>Request: IsSupported</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="keratometry" type="Keratometry">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Keratometry, SimK</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="measurement" type="Measurement">
+		<xs:annotation>
+			<xs:documentation>Response: GetMeasurement</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="measurementId" type="Identifier">
+		<xs:annotation>
+			<xs:documentation>Response: SetMeasurement</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="measurementInfo" type="MeasurementInfo">
+		<xs:annotation>
+			<xs:documentation>Response: GetConsultationMeasurement</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="measurementList" type="MeasurementList">
+		<xs:annotation>
+			<xs:documentation>Response: GetMeasurementList</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="objectiveRefraction" type="ObjectiveRefractions">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Objective refraction</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="patient" type="PersonData">
+		<xs:annotation>
+			<xs:documentation>Response: GetPatient</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="patientId" type="Identifier">
+		<xs:annotation>
+			<xs:documentation>Response: SetPatient</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="patientList" type="PatientList">
+		<xs:annotation>
+			<xs:documentation>Response: GetPatientList</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="picture" type="Picture">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Measurement picture</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="prescription" type="Prescription">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Prescription</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="prescriptionLens" type="PrescriptionLens">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Lens-specific data in prescription</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="registrationImage" type="RegistrationImage">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Images for registration</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="setConsultationMeasurement" type="SetConsultationMeasurement">
+		<xs:annotation>
+			<xs:documentation>Request: SetConsultationMeasurement</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="setMeasurement" type="SetMeasurement">
+		<xs:annotation>
+			<xs:documentation>Request: setMeasurement</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="setPatient" type="SetPatient">
+		<xs:annotation>
+			<xs:documentation>Request: SetPatient</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="subjectiveRefraction" type="SubjectiveRefractions">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Subjective refraction</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="supported" type="xs:boolean">
+		<xs:annotation>
+			<xs:documentation>Response: IsSupported</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="supportedList" type="SupportedList">
+		<xs:annotation>
+			<xs:documentation>Response: GetSupportedList</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="tonometry" type="Tonometry">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Tonometry</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="topography" type="Topography">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Topography</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="tracer" type="TracerData">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Tracer</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="visualAcuity" type="VisualAcuities">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Visual acuity</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:element name="wavefront" type="Wavefront">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Wave front</xs:documentation>
+		</xs:annotation>
+	</xs:element>
+	<xs:complexType name="Addition">
+		<xs:annotation>
+			<xs:documentation>Addition</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="power" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Addition power relativ to the distance correction, expressed in diopters, that allows best corrected visual aquity at the defined viewing distance.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="viewingDistance" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The distance, in mm, for testing visual aquity.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="type" type="AdditionType" default="Near">
+			<xs:annotation>
+				<xs:documentation>Addition type, e.g. near</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="Address">
+		<xs:annotation>
+			<xs:documentation>Address</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="street" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Street including number</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="otherDesignation" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Additional designation.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="city" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>City</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="stateOrProvince" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>State or province</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="zipOrPostalCode" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Zip code or postal code</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="country" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Country ID (ISO 3166-1 ALPHA-3)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="otherGeographicDesignation" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Other geographic designation</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="type" type="AddressType" default="Home">
+			<xs:annotation>
+				<xs:documentation>Address type (Home, Business, ...)</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="AssociatePatient">
+		<xs:annotation>
+			<xs:documentation>Request parameter: AssociatePatient</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="patientId" type="Identifier">
+				<xs:annotation>
+					<xs:documentation>The patient identifier. It must be the identifier of an already existing patient. It must not be empty.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="additionalIds">
+				<xs:annotation>
+					<xs:documentation>IDs to be added or deleted</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="patientId" type="IdentifierEmpty" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation>This identifier will be associated with the patient. This identifier must not associate with any other patient. If the patient is already associated with an identifier of the same issuer, the identifier value will be replaced. If the identifier value is empty, the association will be deleted.</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Centration">
+		<xs:annotation>
+			<xs:documentation>Centration</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="eye" type="CentrationSide" maxOccurs="2">
+				<xs:annotation>
+					<xs:documentation>Eye-specific data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="headRotation" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Head rotation in degree (°) (yaw angle)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="pantoscopicAngle" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Pantoskopic angle in degree (°) (pitch angle)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="type" type="RefractionType" default="Far">
+			<xs:annotation>
+				<xs:documentation>Refraction type, e.g. Far</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="CentrationLens">
+		<xs:annotation>
+			<xs:documentation>Lens specific centration data</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="eye" type="CentrationLensSide" maxOccurs="2">
+				<xs:annotation>
+					<xs:documentation>Eye-specific data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="CentrationLensSide">
+		<xs:annotation>
+			<xs:documentation>Lens specific centration data for one side</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="frameFit" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>FrameFit value.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="diameter" type="Diameter" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Diameter in mm</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="lensType" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:appinfo>
+						<altova:exampleValues>
+							<altova:example value="Afocal"/>
+							<altova:example value="SingleVision.Standard"/>
+							<altova:example value="SingleVision.Individual"/>
+							<altova:example value="Multifocal.Bifocal"/>
+							<altova:example value="Multifocal.Trifocal"/>
+							<altova:example value="Progressive.Standard"/>
+							<altova:example value="Progressive.Short"/>
+							<altova:example value="Progressive.Individual"/>
+							<altova:example value="Progressive.Other"/>
+							<altova:example value="OfficeLens.Standard"/>
+							<altova:example value="OfficeLens.Short"/>
+							<altova:example value="OfficeLens.Individual"/>
+							<altova:example value="DigitalLens.Standard"/>
+						</altova:exampleValues>
+					</xs:appinfo>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="side" type="Side" use="required">
+			<xs:annotation>
+				<xs:documentation>Which eye?</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="CentrationSide">
+		<xs:annotation>
+			<xs:documentation>Centration for one side</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="monocularCentrationDistance">
+				<xs:annotation>
+					<xs:documentation>Monocular centration distance</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="monocularCentrationDistance" maxOccurs="2">
+							<xs:annotation>
+								<xs:documentation>Monocular centration distance in mm</xs:documentation>
+							</xs:annotation>
+							<xs:complexType>
+								<xs:simpleContent>
+									<xs:extension base="xs:float">
+										<xs:attribute name="reference" type="OCReferences" use="required">
+											<xs:annotation>
+												<xs:documentation>Centration distance for far or near?</xs:documentation>
+											</xs:annotation>
+										</xs:attribute>
+									</xs:extension>
+								</xs:simpleContent>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+					<xs:attribute name="centrationRule" type="CentrationRuleHorizontal" use="optional">
+						<xs:annotation>
+							<xs:documentation>Centration rule</xs:documentation>
+						</xs:annotation>
+					</xs:attribute>
+					<xs:attribute name="consideredPrism" type="xs:boolean" default="false">
+						<xs:annotation>
+							<xs:documentation>Is a needed prism movement considered?</xs:documentation>
+						</xs:annotation>
+					</xs:attribute>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="height">
+				<xs:annotation>
+					<xs:documentation>Fitting height</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="height" maxOccurs="4">
+							<xs:annotation>
+								<xs:documentation>Fitting height in mm</xs:documentation>
+							</xs:annotation>
+							<xs:complexType>
+								<xs:simpleContent>
+									<xs:extension base="xs:float">
+										<xs:attribute name="reference" type="OCReferences" use="required">
+											<xs:annotation>
+												<xs:documentation>Fitting height for far or near?</xs:documentation>
+											</xs:annotation>
+										</xs:attribute>
+										<xs:attribute name="referenceHeight" type="HeightReferences" use="required">
+											<xs:annotation>
+												<xs:documentation>Fitting height over box or over shape?</xs:documentation>
+											</xs:annotation>
+										</xs:attribute>
+									</xs:extension>
+								</xs:simpleContent>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+					<xs:attribute name="centrationRule" type="CentrationRuleVertical" use="optional">
+						<xs:annotation>
+							<xs:documentation>Centration rule</xs:documentation>
+						</xs:annotation>
+					</xs:attribute>
+					<xs:attribute name="DropAngle" type="xs:float">
+						<xs:annotation>
+							<xs:documentation>Drop angle. Required, if centrationRule = "DropAngle"</xs:documentation>
+						</xs:annotation>
+					</xs:attribute>
+					<xs:attribute name="consideredPrism" type="xs:boolean" default="false">
+						<xs:annotation>
+							<xs:documentation>Is a needed prism movement considered?</xs:documentation>
+						</xs:annotation>
+					</xs:attribute>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="backVertexDistance" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Back vertex distance in mm</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="side" type="Side" use="required">
+			<xs:annotation>
+				<xs:documentation>Which eye?</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="Consultation">
+		<xs:annotation>
+			<xs:documentation>Consultation</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="ConsultationHeader">
+				<xs:sequence>
+					<xs:element name="patientId" type="Identifier">
+						<xs:annotation>
+							<xs:documentation>Patient identifier for the patient, which is associate with this consultation</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="orderId" type="xs:string" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Order ID, if ordered or in shopping basket. E.g. Confirmed order ID in LOGON.</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="measurements" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Measurements associate with this consultation.</xs:documentation>
+						</xs:annotation>
+						<xs:complexType>
+							<xs:sequence>
+								<xs:element name="measurement" maxOccurs="unbounded">
+									<xs:annotation>
+										<xs:documentation>Measurement associate with this consultation.</xs:documentation>
+									</xs:annotation>
+									<xs:complexType>
+										<xs:sequence>
+											<xs:element name="category" type="ConsultationMeasurementCategory">
+												<xs:annotation>
+													<xs:documentation>Measurement category in consultation. There is only one measurement per category in a consultation.</xs:documentation>
+												</xs:annotation>
+											</xs:element>
+											<xs:element name="measurementId" type="Identifier">
+												<xs:annotation>
+													<xs:documentation>Measurement identifier</xs:documentation>
+												</xs:annotation>
+											</xs:element>
+										</xs:sequence>
+									</xs:complexType>
+								</xs:element>
+							</xs:sequence>
+						</xs:complexType>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="ConsultationHeader">
+		<xs:annotation>
+			<xs:documentation>Consultation header data</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="id" type="Identifier">
+				<xs:annotation>
+					<xs:documentation>Consultation identifier.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="timestamp" type="xs:dateTime">
+				<xs:annotation>
+					<xs:documentation>UTC timestamp of the last change.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="name" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Name of the consultation.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="orderStatus" type="ConsultationOrderStatus">
+				<xs:annotation>
+					<xs:documentation>Orderstatus.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ConsultationInfo">
+		<xs:annotation>
+			<xs:documentation>Consultation list item</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="ConsultationHeader"/>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="ConsultationList">
+		<xs:annotation>
+			<xs:documentation>Consultation list</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="items" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>List of consultations are matched to all parameters in the request. The list can be empty.</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="item" type="ConsultationInfo" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation>Info for one consultation.</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="pageData" type="PageData">
+				<xs:annotation>
+					<xs:documentation>If necessary, the list will be split in several pages. The request send the index of the first record in the requested page.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ContactInfo">
+		<xs:annotation>
+			<xs:documentation>Contact info (telephone number, email)</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="phone" type="Phone" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Telephone data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="eMail" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Email data</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:string">
+							<xs:attribute name="type" type="EmailType" default="Internet">
+								<xs:annotation>
+									<xs:documentation>Email type</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Cylinder">
+		<xs:annotation>
+			<xs:documentation>Cylinder (b2bOptic)</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="power" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Cylinder power in diopter. A positive value means plus cylinder representation; a negative value means minus cylinder representation.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="axis" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Cylinder axis in degree (°) according to ISO 8929:1986</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DeletePatient">
+		<xs:annotation>
+			<xs:documentation>Request parameter: DeletePatient</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="patientId" type="Identifier">
+				<xs:annotation>
+					<xs:documentation>The patient identifier. It must be the identifier of an already existing patient. It must not be empty.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="DeviceInfo">
+		<xs:annotation>
+			<xs:documentation>Device Info list item</xs:documentation>
+		</xs:annotation>
+		<xs:simpleContent>
+			<xs:extension base="xs:string">
+				<xs:attribute name="type" type="xs:string" use="required">
+					<xs:annotation>
+						<xs:documentation>Type of device information.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="DeviceInfoList">
+		<xs:annotation>
+			<xs:documentation>Device info list</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="items">
+				<xs:annotation>
+					<xs:documentation>List of device information.</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="item" type="DeviceInfo" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation>Device information.</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Diameter">
+		<xs:annotation>
+			<xs:documentation>Diameter</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="physical" type="xs:integer">
+				<xs:annotation>
+					<xs:documentation>Physical diameter in mm (horizontal)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="optical" type="xs:integer" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Optical diameter (horizontal) in mm</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="physicalVertical" type="xs:integer" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Vertikal physical diameter in mm</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="FOM">
+		<xs:annotation>
+			<xs:documentation>Figure of merit (may contain definitions for multiple modalities). Must be defined during development!</xs:documentation>
+		</xs:annotation>
+		<xs:simpleContent>
+			<xs:extension base="xs:string">
+				<xs:attribute name="type" type="xs:string" use="required"/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="Frame">
+		<xs:annotation>
+			<xs:documentation>Frame</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="material" type="FrameMaterials">
+				<xs:annotation>
+					<xs:documentation>Frame material</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="boxWidth" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Box width in mm</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="boxHeight" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Box height in mm</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="distanceBetweenLenses" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Distance between lenses in mm</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="frameBowAngle" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Frame bow angle / face form angle in degree (°)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="eye" type="FrameSide" maxOccurs="2">
+				<xs:annotation>
+					<xs:documentation>Eye-specific data. Shape can be defined only for one side. The other side will be created by mirror the shape.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="FrameSide">
+		<xs:annotation>
+			<xs:documentation>Frame for one side</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="shape" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Shape data</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="point" type="ShapePoint" minOccurs="36" maxOccurs="36">
+							<xs:annotation>
+								<xs:documentation>36 points as polar coordinates. Middlepoint is the center of the frame box.</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="side" type="Side" use="required">
+			<xs:annotation>
+				<xs:documentation>Which eye?</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="GetConsultation">
+		<xs:annotation>
+			<xs:documentation>Request parameter: GetConsultation</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="consultationId" type="Identifier">
+				<xs:annotation>
+					<xs:documentation>The consultation identifier. It must be the identifier of an already existing consultation. It must not be empty.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GetConsultationList">
+		<xs:annotation>
+			<xs:documentation>Request parameter: GetConsultationList</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="patientId" type="Identifier">
+				<xs:annotation>
+					<xs:documentation>The patient identifier. It must be the identifier of an already existing patient. It must not be empty.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="consultationTimeInterval" type="TimeInterval" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The response contains only consultations of this UTC time interval.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:group ref="PageRequestData"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GetConsultationMeasurement">
+		<xs:annotation>
+			<xs:documentation>Request parameter: GetConsultationMeasurement</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="consultationId" type="Identifier">
+				<xs:annotation>
+					<xs:documentation>The consultation identifier. It must be the identifier of an already existing consultation. It must not be empty.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="category" type="ConsultationMeasurementCategory">
+				<xs:annotation>
+					<xs:documentation>Measurement category in consultation. There is only one measurement per category in a consultation.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GetDeviceInfoList">
+		<xs:annotation>
+			<xs:documentation>Request parameter: GetDeviceInfoList</xs:documentation>
+		</xs:annotation>
+	</xs:complexType>
+	<xs:complexType name="GetiScription">
+		<xs:annotation>
+			<xs:documentation>Request parameter: GetiScription</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="parameter" type="xs:base64Binary">
+				<xs:annotation>
+					<xs:documentation>i.Scription request data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GetMeasurement">
+		<xs:annotation>
+			<xs:documentation>Request parameter: GetMeasurement</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="measurementId" type="Identifier">
+				<xs:annotation>
+					<xs:documentation>The measurement identifier. It must be the identifier of an already existing measurement. It must not be empty.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="dataTypes" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Requested data types. If inexistent, all available data types are returned.</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="dataType" type="MeasurementDataType" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation>Data type, see samples.</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GetMeasurementList">
+		<xs:annotation>
+			<xs:documentation>Request parameter: GetMeasurementList</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="patientId" type="Identifier">
+				<xs:annotation>
+					<xs:documentation>The patient identifier. It must be the identifier of an already existing patient. It must not be empty.
+The response returns only measurements of this patient.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:group ref="MeasurementFilter"/>
+			<xs:group ref="PageRequestData"/>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GetPatient">
+		<xs:annotation>
+			<xs:documentation>Request parameter: GetPatient</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="patientId" type="Identifier">
+				<xs:annotation>
+					<xs:documentation>The patient identifier. It must be the identifier of an already existing patient. It must not be empty.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GetPatientList">
+		<xs:annotation>
+			<xs:documentation>Request parameter: GetPatientList</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="patient" type="PersonFilter" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The response contains only patients, which match to the personal data (identifier, name, date of birth, gender).</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="activePatients" type="xs:boolean" default="false" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The response contains only patients, which are currently active on the device.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="markedPatients" type="xs:boolean" default="false" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The response contains only patients, which are marked on the device by user.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="issuer" type="IssuerFilter" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The response contains only patients corresponding to the issuer of an identifier.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:group ref="MeasurementFilter"/>
+			<xs:element name="consultationTimeInterval" type="TimeInterval" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The response contains only patients, which have any consultations in this UTC time interval.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:group ref="PageRequestData"/>
+			<xs:element name="sortOrder" type="PatientSortOrder" default="FamilyGivenDoB" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The sort order of the patient list.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="locale" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The collation of the alphanumerical sort. Currently ignored.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="GetSupportedList">
+		<xs:annotation>
+			<xs:documentation>Request parameter: GetSupportedList</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="feature" type="FeatureName" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The response returns, whether this feature is supported and a list of all sub features to this feature including, whether the sub feature is supported.
+
+If the parameter feature is inexistent, the response return a list of all features including, whether the feature is supported and for every feature a list of all sub features to this feature including, whether the sub feature is supported.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Identifier">
+		<xs:annotation>
+			<xs:documentation>Identifier (patient,  measurement and consultation)</xs:documentation>
+		</xs:annotation>
+		<xs:simpleContent>
+			<xs:extension base="String64">
+				<xs:attribute name="issuer" type="String64" use="required">
+					<xs:annotation>
+						<xs:documentation>Issuer of this ID</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="IdentifierEmpty">
+		<xs:annotation>
+			<xs:documentation>Identifier, which can be empty</xs:documentation>
+		</xs:annotation>
+		<xs:simpleContent>
+			<xs:extension base="String64Empty">
+				<xs:attribute name="issuer" type="String64" use="required"/>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="IPPointListPx">
+		<xs:annotation>
+			<xs:documentation>space seperated lists of coordinates (seperate lists for x, y, z, label possible) extracted or calculated from image processing in pixels</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="xlist">
+				<xs:annotation>
+					<xs:documentation>list of x-values</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:list itemType="xs:float"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="ylist">
+				<xs:annotation>
+					<xs:documentation>list of y-values</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:list itemType="xs:float"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="zlist" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>list of z values (placeholder)</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:list itemType="xs:float"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="labellist" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>list of labels, e.g. found objects in image</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:list itemType="xs:string"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="genlist" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>generic list, identified by the type attribute</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:string">
+							<xs:attribute name="type" type="xs:string" use="required"/>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="id" type="xs:string" use="required"/>
+		<xs:attribute name="entries" use="required">
+			<xs:annotation>
+				<xs:documentation>number of entries in the lists. all lists must have identical dimensions.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="type" type="IPFeatures" use="required">
+			<xs:annotation>
+				<xs:documentation>possible type of extracted features: pupil contour, limbus contour, vessels...</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="IScriptionResult">
+		<xs:annotation>
+			<xs:documentation>i.Scription result in one rounding</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="prescription" type="Prescription">
+				<xs:annotation>
+					<xs:documentation>Rounded i.Scription Result</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="roundingSphere" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Used rounding for sphere, e.g. 0.25 for 1/4 DPT</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="roundingCylinder" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Used rounding for cylinder, e.g. 0.25 for 1/4 DPT</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IScriptionResults">
+		<xs:annotation>
+			<xs:documentation>i.Scription result in different roundings</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="display" type="IScriptionResult">
+				<xs:annotation>
+					<xs:documentation>i.Scription results rounded for display (settings came from i.com).</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="device" type="IScriptionResult">
+				<xs:annotation>
+					<xs:documentation>i.Scription results rounded for a device (settings came from request)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IssuerFilter">
+		<xs:annotation>
+			<xs:documentation>Filter for issuer</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="issuer" type="String64">
+				<xs:annotation>
+					<xs:documentation>Issuer of an identifier.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="filter" type="IssuerFilterFlag">
+				<xs:annotation>
+					<xs:documentation>Type of filter.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="IsSupported">
+		<xs:annotation>
+			<xs:documentation>Request parameter: IsSupported</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="feature" type="FeatureName">
+				<xs:annotation>
+					<xs:documentation>The feature. The response returns false, if the feature is unknown.
+Otherwise the response is dependent of the parameter subFeature.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="subFeature" type="SubFeatureName" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The sub feature.
+If this parameter is inexistent, the response returns true, if the feature is supported.
+Otherwise, the response returns true, if the sub feature of the feature is supported.
+The response returns false, if the sub feature is unknown.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Keratometry">
+		<xs:annotation>
+			<xs:documentation>Keratometry data</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="eye" type="KeratometrySide" maxOccurs="2">
+				<xs:annotation>
+					<xs:documentation>Eye-specific data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="keratometerIndex" type="xs:float" default="1.3375" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Keratometer index for conversion between radius and power.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="diameter" type="xs:float" default="3.0" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Diameter for SimK values in mm</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="KeratometryCentral">
+		<xs:annotation>
+			<xs:documentation>Keratometry data central</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="steep" type="KeratometryReading">
+				<xs:annotation>
+					<xs:documentation>The steepest meridian as defined by the greatest power of curvature and shortest radius of curvature (r1, k1).</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="flat" type="KeratometryReading">
+				<xs:annotation>
+					<xs:documentation>The flattest meridian as defined by the least power of curvature and longest radius of curvature (r2, k2).</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="KeratometryPeripheral">
+		<xs:annotation>
+			<xs:documentation>Keratometry data peripheral for one angle</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="reading" type="KeratometryPeripheralReading" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Peripheral radius</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="tiltAngle" type="xs:float" use="required">
+			<xs:annotation>
+				<xs:documentation>Peripheral radius at this angle in degree, e.g. 30° or 25°</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="method" type="KeratometryMethod" default="Sagittal">
+			<xs:annotation>
+				<xs:documentation>Sagittal or Tangential (Top Test)</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="KeratometryPeripheralReading">
+		<xs:annotation>
+			<xs:documentation>Keratometry data peripheral for one direction</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="KeratometryReading">
+				<xs:sequence>
+					<xs:element name="numericalEccentricity" type="xs:float" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Numerical eccentricity for this direction</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+				<xs:attribute name="direction" type="KeratometryPeripheralReadingDirection" use="required">
+					<xs:annotation>
+						<xs:documentation>Direction</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="KeratometryPeripherals">
+		<xs:annotation>
+			<xs:documentation>Keratometry data peripheral</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="peripheral" type="KeratometryPeripheral" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Peripheral radii for one tilt angle.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="KeratometryReading">
+		<xs:annotation>
+			<xs:documentation>Keratometry values</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="radius" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>The radius of curvature of the principal meridians of the cornea, measured in mm [mm].</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="power" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The refractive power of the cornea at the principial meridians, measured in diopters [D].</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="axis" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The meridian where the keratometric radius of curvature or power is measured in degrees [°].</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="quality" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Quality indicator</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="KeratometrySide">
+		<xs:annotation>
+			<xs:documentation>Keratometry, SimK</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="central" type="KeratometryCentral">
+				<xs:annotation>
+					<xs:documentation>Central radii (SimK)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="peripherals" type="KeratometryPeripherals" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Peripheral radii</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="side" type="Side" use="required">
+			<xs:annotation>
+				<xs:documentation>Which eye?</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="Measurement">
+		<xs:annotation>
+			<xs:documentation>Measurement</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="MeasurementHeader">
+				<xs:sequence>
+					<xs:element name="data">
+						<xs:annotation>
+							<xs:documentation>Measurement data parts</xs:documentation>
+						</xs:annotation>
+						<xs:complexType>
+							<xs:sequence>
+								<xs:element name="data" type="MeasurementData" maxOccurs="unbounded">
+									<xs:annotation>
+										<xs:documentation>A measurement can contain more than one different data part. Every data part has a different data type.</xs:documentation>
+									</xs:annotation>
+								</xs:element>
+							</xs:sequence>
+						</xs:complexType>
+					</xs:element>
+					<xs:element name="parents" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Parent measurements, e.g. prescription based on i.Profiler measurement and subjective refraction (i.Scription result)</xs:documentation>
+						</xs:annotation>
+						<xs:complexType>
+							<xs:sequence>
+								<xs:element name="parentId" type="Identifier" maxOccurs="unbounded">
+									<xs:annotation>
+										<xs:documentation>Measurement identifier of parent measurement</xs:documentation>
+									</xs:annotation>
+								</xs:element>
+							</xs:sequence>
+						</xs:complexType>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="MeasurementContentFilter">
+		<xs:annotation>
+			<xs:documentation>Measurement content filter for GetMeasurementList and GetPatientList</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="contentFilter" type="MeasurementContentFilterItem" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>It is possible to use more than one contentFilter, a patient or measurement will be returned, if all parameters of a measurement correspond to at least one contentFilter (or).</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="MeasurementContentFilterItem">
+		<xs:annotation>
+			<xs:documentation>Measurement content filter item for GetMeasurementList and GetPatientList</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="category" type="MeasurementCategory" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The measurement has this category, e.g. ObjectiveRefraction.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="source" type="MeasurementSource" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The measurement came from this source, valid values are: Device, PMS und Manual.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="deviceType" type="DeviceType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The measurement was performed on the device type, e.g. Autorefraktor.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="dataType" type="MeasurementDataType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The measurement contains data of this type, e.g. ObjectiveRefraction.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="MeasurementData">
+		<xs:annotation>
+			<xs:documentation>Data of measurement</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="type" type="MeasurementDataType">
+				<xs:annotation>
+					<xs:documentation>Type of measurement data part</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="version" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Structure version</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="data" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Measurement data part as XML string</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="MeasurementDeviceInfo">
+		<xs:annotation>
+			<xs:documentation>Device information</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="type" type="DeviceType">
+				<xs:annotation>
+					<xs:documentation>The measurement was performed on this device type, e.g. "i.Profiler", see samples.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="generation" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Generation of the device type, e.g. "plus" for i.Profiler plus</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="name" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Host name or device name + Serialnumber.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="version" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Device software version</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="MeasurementHeader">
+		<xs:annotation>
+			<xs:documentation>Measurement header data</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="id" type="Identifier" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>The measurement identifiers.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="category" type="MeasurementCategory">
+				<xs:annotation>
+					<xs:documentation>Measurement category, e.g. "ObjectiveRefraction"</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="source" type="MeasurementSource">
+				<xs:annotation>
+					<xs:documentation>Measurement source, "Manual", "Device", "PMS"</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="device" type="MeasurementDeviceInfo" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Required for source = "Device" </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="timestamp" type="xs:dateTime">
+				<xs:annotation>
+					<xs:documentation>UTC times stamp, when the measurement was performed.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="operator" type="Person" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Operator, which has performed the measurement.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="remark" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Remark for this measurement.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="MeasurementInfo">
+		<xs:annotation>
+			<xs:documentation>Measurement list item</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="MeasurementHeader">
+				<xs:sequence>
+					<xs:element name="datatypes">
+						<xs:annotation>
+							<xs:documentation>Available data types.</xs:documentation>
+						</xs:annotation>
+						<xs:complexType>
+							<xs:sequence>
+								<xs:element name="datatype" type="MeasurementDataType" maxOccurs="unbounded">
+									<xs:annotation>
+										<xs:documentation>Available data type, see samples.</xs:documentation>
+									</xs:annotation>
+								</xs:element>
+							</xs:sequence>
+						</xs:complexType>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="MeasurementList">
+		<xs:annotation>
+			<xs:documentation>Measurement list</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="items" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>List of measurements are matched to all parameters in the request. The list can be empty.</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="item" type="MeasurementInfo" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation>Info for one measurement.</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="pageData" type="PageData">
+				<xs:annotation>
+					<xs:documentation>If necessary, the list will be split in several pages. The request send the index of the first record in the requested page.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ObjectiveRefraction">
+		<xs:annotation>
+			<xs:documentation>Objective Refraction</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="eye" type="ObjectiveRefractionSide" maxOccurs="2">
+				<xs:annotation>
+					<xs:documentation>Eye-specific data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="pupillaryDistance" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Distance in mm between the centres of the pupils.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="type" type="RefractionType" default="Far">
+			<xs:annotation>
+				<xs:documentation>Refraction type, e.g. far</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="ObjectiveRefractions">
+		<xs:annotation>
+			<xs:documentation>Objective Refractions</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="refraction" type="ObjectiveRefraction" maxOccurs="4">
+				<xs:annotation>
+					<xs:documentation>Objective refractions</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ObjectiveRefractionSide">
+		<xs:annotation>
+			<xs:documentation>Objective Refraction for one side</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="RefractionSide">
+				<xs:sequence>
+					<xs:element name="pupilSize" type="xs:float" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>The horizontal diameter measurement of the pupil, in mm</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="cornealSize" type="xs:float" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>The horizontal diameter measurement of the cornea, in mm</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="PageData">
+		<xs:annotation>
+			<xs:documentation>Paging data for lists</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="startIndex" type="xs:int">
+				<xs:annotation>
+					<xs:documentation>The response returns the start index of this page. The first record has the index 0.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="nextIndex" type="xs:int">
+				<xs:annotation>
+					<xs:documentation>The response returns the start index of the next record. If the response returns -1, there is not any furthermore record. It is possible, that the response returns an index, for that don’t exists any record. In this case, the next call returns an empty list and -1. The first record has the index 0.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PatientInfo">
+		<xs:annotation>
+			<xs:documentation>Patient list item</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="patient" type="Person">
+				<xs:annotation>
+					<xs:documentation>Patient data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="remark" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Remark to a patient.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="appointedTime" type="xs:dateTime" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The UTC time stamp of an appointment.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PatientList">
+		<xs:annotation>
+			<xs:documentation>Patient list</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="items" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>List of patients are matched to all parameters in the request. The list can be empty.</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="item" type="PatientInfo" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation>Info to one patient.</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="pageData" type="PageData">
+				<xs:annotation>
+					<xs:documentation>If necessary, the list will be split in several pages. The request send the index of the first record in the requested page.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Person">
+		<xs:annotation>
+			<xs:documentation>Person, e.g. Patient, Operator (name, date of birth, gender)</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="id" type="Identifier" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>One or more identifier of a person.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="name" type="PersonName" maxOccurs="3">
+				<xs:annotation>
+					<xs:documentation>Name as alphabetic, ideographic and/or phonetic. At least one group is required.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="dateOfBirth" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The date of birth is represented under ISO 8601 extended format, full or with lesser precision. Samples: 1950-02-04; 1950-02 or 1950.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="gender" type="Gender" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Gender.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PersonData">
+		<xs:annotation>
+			<xs:documentation>Person  (e.g. patient or operator) data (incl. adress, contact data)</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="patient" type="Person">
+				<xs:annotation>
+					<xs:documentation>Person data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="address" type="Address" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Adress data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="contact" type="ContactInfo" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Contact data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="remark" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Remark to the Person</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PersonFilter">
+		<xs:annotation>
+			<xs:documentation>Person, e.g. Patient, Operator (name, date of birth, gender) filter</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="idValue" type="StringFilter" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The response contains only patients, which match to the identifier.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="name" type="PersonNameFilter" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The response caintains only patients, which math to the name.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="dateOfBirth" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The date of birth is represented under ISO 8601 extended format.
+The response contains only patients, which match to the date of birth.
+If the date of birth has a reduced precision (e.g. only the year) the response returns all patients which have a date of birth in the interval.
+Sample:
+1950	All patients, which are born in the year 1950.
+1950-02	All patients, which are born in the February of the year 1950.
+1950-02-12	All patients, which are born on the twelfth February 1950.
+</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="gender" type="Gender" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The response contains only patients, which match to the gender.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PersonName">
+		<xs:annotation>
+			<xs:documentation>Person (e.g. patient or operator) name</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="family" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Contains last name</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="given" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Contains first name and middle name</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="prefix" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Prefix for family name</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="suffix" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Suffix</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="type" type="PatientNameType" default="Alphabetic"/>
+	</xs:complexType>
+	<xs:complexType name="PersonNameFilter">
+		<xs:annotation>
+			<xs:documentation>Person (e.g. patient or operator) name filter</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="family" type="StringFilter" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The response contains only patients, which match to the family name (surname).</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="given" type="StringFilter" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The response contains only patients, which match to the given name(s) (forename, middle name).</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="prefix" type="StringFilter" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The response contains only patients, which match to the prefix.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="suffix" type="StringFilter" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The response contains only patients, which match to the suffix.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Phone">
+		<xs:annotation>
+			<xs:documentation>Phone data</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="countryCode" type="PhoneNumberPart" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Country code</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="areaCityCode" type="PhoneNumberPart" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Area or city code</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="phoneNumber" type="PhoneNumberPart">
+				<xs:annotation>
+					<xs:documentation>Phone number (maybe the complete Telephone number including country code, area or city code and extension)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="phoneExtension" type="PhoneNumberPart" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Extension</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="use" type="TelecommunicationsUseCode" default="PrimaryResidenceNumber">
+			<xs:annotation>
+				<xs:documentation>Where is the telephone</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="equipment" type="TelecommunicationsEquipmentType" default="Telephone">
+			<xs:annotation>
+				<xs:documentation>Telephone type</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="Picture">
+		<xs:annotation>
+			<xs:documentation>Picture data</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="pictureData">
+				<xs:annotation>
+					<xs:documentation>Picture</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:base64Binary">
+							<xs:attribute name="format" type="PictureFormat" default="JPG">
+								<xs:annotation>
+									<xs:documentation>Picture format (JPG or PNG)</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="cameraOrientation" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Camera orientation.</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="roll" type="xs:float" default="0" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>Roll angle in degrees (°).</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="pitch" type="xs:float" default="0" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>Pitch angle in degrees (°).</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="yaw" type="xs:float" default="0" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>Yaw angle in degrees (°).</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="calibration" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Camera calibration</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="cameraType" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>Camera type</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="calibrationParams" type="xs:float" minOccurs="3" maxOccurs="3">
+							<xs:annotation>
+								<xs:documentation>Calibration parameter</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="objectDistanceMarker" type="xs:float" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>Distance between pin hole and the marker plane in m.</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Point">
+		<xs:annotation>
+			<xs:documentation>Point 2D (x,y)</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="x" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>x coordinate</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="y" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>y coordinate</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Prescription">
+		<xs:annotation>
+			<xs:documentation>Prescription data</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="eye" type="PrescriptionSide" maxOccurs="2">
+				<xs:annotation>
+					<xs:documentation>Eye-specific data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="type" type="PrescriptionType" default="FarNear"/>
+	</xs:complexType>
+	<xs:complexType name="PrescriptionLens">
+		<xs:annotation>
+			<xs:documentation>Lens-specific prescription values</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="eye" type="PrescriptionLensSide" maxOccurs="2">
+				<xs:annotation>
+					<xs:documentation>Eye-specific data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="PrescriptionLensSide">
+		<xs:annotation>
+			<xs:documentation>Lens-specific prescription values for one side</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="lensSegmentType" type="LensSegmentType" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The type of segment of a lens containing the "add" power.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="channelWidth" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>In a progressive lens, the width in mm of that portion of the lens where there is gradual or progressive increase in "add" power.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="opticalTransmittance" type="TransmittanceValue" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The fraction of light that passes through the measured lens optical media in the interval [0,1).</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="uvTransmittance" minOccurs="0" maxOccurs="4">
+				<xs:annotation>
+					<xs:documentation>UV transmission in the interval [0,1)</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="TransmittanceValue">
+							<xs:attribute name="waveLength" type="xs:float" use="required">
+								<xs:annotation>
+									<xs:documentation>Wave length in [nm]</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="side" type="Side" use="required">
+			<xs:annotation>
+				<xs:documentation>Which eye?</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="PrescriptionSide" mixed="false">
+		<xs:annotation>
+			<xs:documentation>Prescription for one side</xs:documentation>
+		</xs:annotation>
+		<xs:complexContent>
+			<xs:extension base="RefractionSide">
+				<xs:sequence>
+					<xs:element name="addition" type="Addition" minOccurs="0" maxOccurs="3">
+						<xs:annotation>
+							<xs:documentation>Addition</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+					<xs:element name="prism" type="Prism" minOccurs="0">
+						<xs:annotation>
+							<xs:documentation>Prism</xs:documentation>
+						</xs:annotation>
+					</xs:element>
+				</xs:sequence>
+			</xs:extension>
+		</xs:complexContent>
+	</xs:complexType>
+	<xs:complexType name="Prism">
+		<xs:annotation>
+			<xs:documentation>Prism (b2bOptic)</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="power" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Prism power in prism diopter.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="base" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Prism base according to ISO 8429:1986</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="RefractionSide">
+		<xs:annotation>
+			<xs:documentation>Refraction data for one side</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="sphere" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Sphere in diopter</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="cylinder" type="Cylinder" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Cylinder</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="backVertexDistance" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Back vertex distance in mm</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="side" type="Side" use="required">
+			<xs:annotation>
+				<xs:documentation>Which eye?</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="RegistrationImage">
+		<xs:annotation>
+			<xs:documentation>Measurement data: Registration images with evaluated values</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="imageData">
+				<xs:annotation>
+					<xs:documentation>image data as base64</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:base64Binary">
+							<xs:attribute name="format" type="PictureFormat" use="required">
+								<xs:annotation>
+									<xs:documentation>file format (jpg, png...)</xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+							<xs:attribute name="pxSize" type="xs:string" default="640 480">
+								<xs:annotation>
+									<xs:documentation>image size in px, 2 values x y </xs:documentation>
+								</xs:annotation>
+							</xs:attribute>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="imageInfo">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="calibration">
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="pxPermmX" type="xs:float">
+										<xs:annotation>
+											<xs:documentation>size calibration, pixels per mm / x</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="pxPermmY" type="xs:float">
+										<xs:annotation>
+											<xs:documentation>size calibration, pixels per mm / y</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="orientation" type="Orientation" default="right-up">
+										<xs:annotation>
+											<xs:documentation>orientation of coordinate system</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="cameraType" type="xs:string" minOccurs="0">
+										<xs:annotation>
+											<xs:documentation>b/w, color, SHS ...</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="pxCenterX" type="xs:float">
+										<xs:annotation>
+											<xs:documentation>pixel x-coordinate of origin </xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="pxCenterY" type="xs:float">
+										<xs:annotation>
+											<xs:documentation>pixel y-coordinate of origin</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="cameraAngle" type="xs:float" default="0">
+										<xs:annotation>
+											<xs:documentation>rotation angle of camera in [°], counterclockwise from x-axis</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="illumination" type="xs:string" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>dscription of illumination (green, IR, none, ambient...) May be omitted for predefined registration images</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="type" type="RegImageTypes" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>type of image (RBP, RBS, SHS, plain)</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="fOM" type="FOM" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>figure of merit for this image (eg. contrast, S/N ratio...)</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="timestamp" type="xs:string">
+							<xs:annotation>
+								<xs:documentation>time stamp in ISO format</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="iPResults" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="pupilDiameterPx" type="xs:float">
+							<xs:annotation>
+								<xs:documentation>pupil diameter along x-axis in pixels</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="limbusDiameterPx" type="xs:float">
+							<xs:annotation>
+								<xs:documentation>W2W diameter along x in pixels</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="pupilCenterPx" type="Point">
+							<xs:annotation>
+								<xs:documentation>center coordinate of found pupil in pixels</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="limbusCenterPx" type="Point">
+							<xs:annotation>
+								<xs:documentation>center coordinate of found pupil in pixels</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="iPObjects" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation> list of calculated points defining an extracted feature, i.e. the contour of the pupil</xs:documentation>
+							</xs:annotation>
+							<xs:complexType>
+								<xs:complexContent>
+									<xs:extension base="IPPointListPx"/>
+								</xs:complexContent>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="side" type="Side" use="required">
+			<xs:annotation>
+				<xs:documentation>Which eye?</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="id" type="xs:string">
+			<xs:annotation>
+				<xs:documentation>GUID of the image </xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="SetConsultationMeasurement">
+		<xs:annotation>
+			<xs:documentation>Request parameter: SetConsultationMeasurement</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="consultationId" type="Identifier">
+				<xs:annotation>
+					<xs:documentation>The consultation identifier. It must be the identifier of an already existing consultation. It must not be empty.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="category" type="ConsultationMeasurementCategory">
+				<xs:annotation>
+					<xs:documentation>Measurement category in consultation. There is only one measurement per category in a consultation.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="measurementId" type="Identifier" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Measurement identifier of the measurement which should associate with this consultation. If inexistent the association will be deleted.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SetMeasurement">
+		<xs:annotation>
+			<xs:documentation>Request parameter: SetMeasurement</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="patientId" type="Identifier" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The patient identifier. It must be the identifier of an already existing patient.
+
+If the device supports anonymous measurements, this parameter can be inexistent. And otherwise it must not be empty.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="measurement" type="Measurement">
+				<xs:annotation>
+					<xs:documentation>Measurement data.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SetPatient">
+		<xs:annotation>
+			<xs:documentation>Request parameter: SetPatient</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="patient" type="PersonData">
+				<xs:annotation>
+					<xs:documentation>Patient data including the identifier.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="appointedTime" type="xs:dateTime" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The UTC time stamp of an appointment.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="ShapePoint">
+		<xs:annotation>
+			<xs:documentation>Single point of frame shape (36 points)</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="angle" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Angle in degress (°)</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="radius" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Radius in mm</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="StringFilter">
+		<xs:annotation>
+			<xs:documentation>Filter for strings.</xs:documentation>
+		</xs:annotation>
+		<xs:simpleContent>
+			<xs:extension base="xs:string">
+				<xs:attribute name="type" type="StringFilterType" default="StartsWith">
+					<xs:annotation>
+						<xs:documentation>The type of compare. The compare ist case insensitive.</xs:documentation>
+					</xs:annotation>
+				</xs:attribute>
+			</xs:extension>
+		</xs:simpleContent>
+	</xs:complexType>
+	<xs:complexType name="SubjectiveRefraction">
+		<xs:annotation>
+			<xs:documentation>Subjective refraction for one distance</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="eye" type="SubjectiveRefractionSide" maxOccurs="2">
+				<xs:annotation>
+					<xs:documentation>Eye-specific data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="pupillaryDistance" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Distance in mm between the centres of the pupils.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="visualAcuity" type="VisualAcuitySubjectiveRefraction" minOccurs="0" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Visual Acuity under different conditions.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="type" type="RefractionType" default="Far">
+			<xs:annotation>
+				<xs:documentation>Refraction type, e.g. far</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="SubjectiveRefractionCombined">
+		<xs:annotation>
+			<xs:documentation>Subjective refraction sphere, cylinder, prism</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="sphere" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Sphere in diopter</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="cylinder" type="Cylinder" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Cylinder</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="prism" type="Prism" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Prism</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="trialFrame" type="TrialFrame" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Trial frame</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SubjectiveRefractionDetailed">
+		<xs:annotation>
+			<xs:documentation>Subjective refraction for trial frame (detailed description of every test lens)</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="glassesArrangement" maxOccurs="5">
+				<xs:annotation>
+					<xs:documentation>Which trial lens is in which slot in the trial frame?</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:choice>
+						<xs:element name="sphere">
+							<xs:annotation>
+								<xs:documentation>Trial lens with spherical power.</xs:documentation>
+							</xs:annotation>
+							<xs:complexType>
+								<xs:simpleContent>
+									<xs:extension base="xs:float">
+										<xs:attribute name="revers" type="xs:boolean" default="false">
+											<xs:annotation>
+												<xs:documentation>The trial lens is revers in the slot.</xs:documentation>
+											</xs:annotation>
+										</xs:attribute>
+									</xs:extension>
+								</xs:simpleContent>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="cylinder">
+							<xs:annotation>
+								<xs:documentation>Trial lens with cylindical power.</xs:documentation>
+							</xs:annotation>
+							<xs:complexType>
+								<xs:complexContent>
+									<xs:extension base="Cylinder">
+										<xs:attribute name="revers" type="xs:boolean" default="false">
+											<xs:annotation>
+												<xs:documentation>The trial lens is revers in the slot.</xs:documentation>
+											</xs:annotation>
+										</xs:attribute>
+									</xs:extension>
+								</xs:complexContent>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="prism">
+							<xs:annotation>
+								<xs:documentation>Trial lens with prismatic power.</xs:documentation>
+							</xs:annotation>
+							<xs:complexType>
+								<xs:complexContent>
+									<xs:extension base="Prism">
+										<xs:attribute name="prismSlope" type="PrismSlope" use="required">
+											<xs:annotation>
+												<xs:documentation>Where is the prism slope?</xs:documentation>
+											</xs:annotation>
+										</xs:attribute>
+									</xs:extension>
+								</xs:complexContent>
+							</xs:complexType>
+						</xs:element>
+					</xs:choice>
+					<xs:attribute name="slot" type="xs:int" use="required">
+						<xs:annotation>
+							<xs:documentation>slot number</xs:documentation>
+						</xs:annotation>
+					</xs:attribute>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="trialFrame" type="TrialFrame">
+				<xs:annotation>
+					<xs:documentation>Trial frame</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SubjectiveRefractionRelative">
+		<xs:annotation>
+			<xs:documentation>Subjective refraction data relative to the far refration (addition)</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="addition" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Addition</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SubjectiveRefractions">
+		<xs:annotation>
+			<xs:documentation>Subjective refraction for all distances</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="refraction" type="SubjectiveRefraction" maxOccurs="4">
+				<xs:annotation>
+					<xs:documentation>Subjective refractions</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SubjectiveRefractionSide">
+		<xs:annotation>
+			<xs:documentation>Subjective refraction for one side</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:choice>
+				<xs:element name="combined" type="SubjectiveRefractionCombined">
+					<xs:annotation>
+						<xs:documentation>Dioptric power as combined values</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="detailed" type="SubjectiveRefractionDetailed">
+					<xs:annotation>
+						<xs:documentation>Trial frame slot values</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+				<xs:element name="relative" type="SubjectiveRefractionRelative">
+					<xs:annotation>
+						<xs:documentation>Near or intermediate refraction relative to the distance refraction (addition)</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:choice>
+			<xs:element name="viewingDistance" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The distance, in mm, for testing visual aquity.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="monocularPupilDistance" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Distance in mm between the centre of the pupil and the midline.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="side" type="Side" use="required">
+			<xs:annotation>
+				<xs:documentation>Which eye?</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="SupportedFeature">
+		<xs:annotation>
+			<xs:documentation>Supported feature list item</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="name" type="FeatureName">
+				<xs:annotation>
+					<xs:documentation>Feature name</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="isSupported" type="xs:boolean">
+				<xs:annotation>
+					<xs:documentation>is Feature supported</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="items" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Sub features</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="item" type="SupportedSubFeature" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation>Sub feature</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SupportedList">
+		<xs:annotation>
+			<xs:documentation>Supported feature list</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="items" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Feature list</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="item" type="SupportedFeature" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation>Feature</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="SupportedSubFeature">
+		<xs:annotation>
+			<xs:documentation>Supported feature list sub item</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="name" type="SubFeatureName">
+				<xs:annotation>
+					<xs:documentation>subFeature Name</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="isSupported" type="xs:boolean">
+				<xs:annotation>
+					<xs:documentation>is sub feature supported</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Tonometry">
+		<xs:annotation>
+			<xs:documentation>Tonometry data</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="eye" type="TonometrySide" maxOccurs="2">
+				<xs:annotation>
+					<xs:documentation>Eye-specific data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TonometryValue">
+		<xs:annotation>
+			<xs:documentation>Tonometry value</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="iop" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Value of intraocular pressure in mmHg.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="iopSuspicious" type="xs:boolean" default="false" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The value of intraocular pressure may be suspect.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TonometrySide">
+		<xs:annotation>
+			<xs:documentation>Tonometry for one side</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="values">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="value" type="TonometryValue" maxOccurs="unbounded"/>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="average" type="TonometryValue">
+				<xs:annotation>
+					<xs:documentation>Value of average intraocular pressure.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="side" type="Side" use="required">
+			<xs:annotation>
+				<xs:documentation>Which eye?</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="Topography">
+		<xs:annotation>
+			<xs:documentation>Topography</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="eye" type="TopographySide" maxOccurs="2">
+				<xs:annotation>
+					<xs:documentation>Eye-specific data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TopographySide">
+		<xs:annotation>
+			<xs:documentation>Topography for one side</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="numberOfRings">
+				<xs:annotation>
+					<xs:documentation>Number of rings</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:int">
+						<xs:minInclusive value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="numberOfPointsPerRing">
+				<xs:annotation>
+					<xs:documentation>Number points per ring</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:restriction base="xs:int">
+						<xs:minInclusive value="1"/>
+					</xs:restriction>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="radii">
+				<xs:annotation>
+					<xs:documentation>Radii for every point. The index of a specific point is "index of point in ring" * numberOfRings + "index of ring" (index = 0 to n-1).</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:list itemType="xs:float"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="phy">
+				<xs:annotation>
+					<xs:documentation>angle in degree for every point</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:list itemType="xs:float"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="axial" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>axial / sagittal map</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:list itemType="xs:double"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="tangential" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>tangential / instantaneous map</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:list itemType="xs:double"/>
+				</xs:simpleType>
+			</xs:element>
+			<xs:element name="height">
+				<xs:annotation>
+					<xs:documentation>height / elevation map</xs:documentation>
+				</xs:annotation>
+				<xs:simpleType>
+					<xs:list itemType="xs:double"/>
+				</xs:simpleType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="side" type="Side" use="required">
+			<xs:annotation>
+				<xs:documentation>Which eye?</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="TracerData">
+		<xs:annotation>
+			<xs:documentation>Tracer data (b2bOptic)</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="tracerType" type="TracerType">
+				<xs:annotation>
+					<xs:documentation>Tracer type</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="tracerVersion" type="xs:string">
+				<xs:annotation>
+					<xs:documentation>Traver version</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="tracerId" type="xs:string" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Tracer id</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="binaries">
+				<xs:annotation>
+					<xs:documentation>Form data</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:simpleContent>
+						<xs:extension base="xs:hexBinary">
+							<xs:attribute name="format" type="TracerBinaryFormat" use="required"/>
+						</xs:extension>
+					</xs:simpleContent>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="adjustion" type="xs:float" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Value to adjust the form.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="TrialFrame">
+		<xs:annotation>
+			<xs:documentation>Trial frame data</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="adjustments" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Adjustment for prism.</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="horizontal" type="xs:float">
+							<xs:annotation>
+								<xs:documentation>Horizontal move of monocular centration distance for prism in mm. Positive value increase the monocular centration distance. </xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="vertical" type="xs:float">
+							<xs:annotation>
+								<xs:documentation>Vertikal move of fitting height for prism in mm. Positive value increase the fitting height. </xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="backVertexDistance" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>Back vertex distance during the subjective refraction</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="VisualAcuities">
+		<xs:annotation>
+			<xs:documentation>Visual acuities for all distances</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="refraction" type="VisualAcuitiesRefraction" maxOccurs="4">
+				<xs:annotation>
+					<xs:documentation>Visual acuity for refraction</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="VisualAcuitiesRefraction">
+		<xs:annotation>
+			<xs:documentation>Visual acuities for one distance</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="visualAcuity" type="VisualAcuity" maxOccurs="unbounded">
+				<xs:annotation>
+					<xs:documentation>Visual Acuity under different conditions.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="refraction" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The Visual Acuity has been determined by this refraction. Only used, if the viusal acuity isn't part of a subjective refraction.</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="eye" type="RefractionSide" maxOccurs="2">
+							<xs:annotation>
+								<xs:documentation>Eye-specific data</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="type" type="RefractionType" default="Far">
+			<xs:annotation>
+				<xs:documentation>Refraction type, e.g. far.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="VisualAcuity">
+		<xs:annotation>
+			<xs:documentation>Visual acuity for one distance and low contrast and glare condition</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="conditions" type="VisualAcuityConditions" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The visual aquity was measured under this conditions.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="eye" type="VisualAcuitySide" maxOccurs="3">
+				<xs:annotation>
+					<xs:documentation>Eye-specific or binocular data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="type" type="VisualAcuityType" use="required">
+			<xs:annotation>
+				<xs:documentation>Visual acuity type, e.g. Uncorrected.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="lowContrast" type="FloatE0I1" default="1">
+			<xs:annotation>
+				<xs:documentation>Contrast condition, 1 means full contrast, 0 means no contrast</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="glare" type="xs:float" default="0">
+			<xs:annotation>
+				<xs:documentation>Glare condition, 0 means no glare</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="VisualAcuityConditions">
+		<xs:annotation>
+			<xs:documentation>Visual acuity conditions</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="backgroundColor" type="VisualAcuityBackgroundColor">
+				<xs:annotation>
+					<xs:documentation>The color of the background upon which optotypes are displayed for measurements of visual acuity.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="optotype" type="Optotype">
+				<xs:annotation>
+					<xs:documentation>The standardized test type used in measurements of visual acuity.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="optotypeDetailedDefinition" type="String64" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Required, if optotype is Letters or Numbers or Pictures. Provides additional information to define what optotype was used. Note: Letters, numbers, and pictures are commonly used but poorly standardized. The tumbling E and Landolt C are well defined.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="OptotypePresentation" type="OptotypePresentation">
+				<xs:annotation>
+					<xs:documentation>Specifies whether single or multiple optotypes were presented.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="VisualAcuitySide">
+		<xs:annotation>
+			<xs:documentation>Visual acuity for one side</xs:documentation>
+		</xs:annotation>
+		<xs:choice>
+			<xs:sequence>
+				<xs:group ref="VisualAcuityValue"/>
+			</xs:sequence>
+			<xs:sequence>
+				<xs:element name="lowVisionVisualAcuity" type="LowVisionVisualAquity">
+					<xs:annotation>
+						<xs:documentation>This notation is used for low vision, e.g. CountingFingers or NoLightPerception.</xs:documentation>
+					</xs:annotation>
+				</xs:element>
+			</xs:sequence>
+		</xs:choice>
+		<xs:attribute name="side" type="SideVisualAcuity" use="required">
+			<xs:annotation>
+				<xs:documentation>Which eye or binocular?</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="VisualAcuitySubjectiveRefraction">
+		<xs:annotation>
+			<xs:documentation>Visual acuity in a subjective recfraction for one distance and low contrast and glare condition</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="eye" type="VisualAcuitySubjectiveRefractionSide" maxOccurs="3">
+				<xs:annotation>
+					<xs:documentation>Eye-specific or binocular data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="type" type="VisualAcuityType" default="SubjectiveRefraction">
+			<xs:annotation>
+				<xs:documentation>Visual acuity type, e.g. Uncorrected.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="lowContrast" type="FloatE0I1" default="1">
+			<xs:annotation>
+				<xs:documentation>Contrast condition, 1 means full contrast, 0 means no contrast</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="glare" type="xs:float" default="0">
+			<xs:annotation>
+				<xs:documentation>Glare condition, 0 means no glare</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="VisualAcuitySubjectiveRefractionSide">
+		<xs:annotation>
+			<xs:documentation>Visual acuity in a subjective recfraction for one side</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:group ref="VisualAcuityValue"/>
+		</xs:sequence>
+		<xs:attribute name="side" type="SideVisualAcuity" use="required">
+			<xs:annotation>
+				<xs:documentation>Which eye or binocular?</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="VISUREF500">
+		<xs:annotation>
+			<xs:documentation>Device specific output data for the VISUREF500 midARK</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="coregistration" minOccurs="0">
+				<xs:complexType>
+					<xs:sequence>
+						<xs:annotation>
+							<xs:documentation>Note: all values given in coordinate system and scaling of the reference image!</xs:documentation>
+						</xs:annotation>
+						<xs:element name="rotation" type="xs:float" minOccurs="0"/>
+						<xs:element name="dx" type="xs:float">
+							<xs:annotation>
+								<xs:documentation>x-shift between images in mm</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="dy" type="xs:float">
+							<xs:annotation>
+								<xs:documentation>y-shift between images in mm</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+					<xs:attribute name="referenceimage" type="xs:string" use="required">
+						<xs:annotation>
+							<xs:documentation>pointer to id of reference image (e.g. first RBS image)</xs:documentation>
+						</xs:annotation>
+					</xs:attribute>
+					<xs:attribute name="image" type="xs:string" use="required">
+						<xs:annotation>
+							<xs:documentation>pointer to id of image, which shall be coregisterred to the reference frame (may be RBP image or SHS image)</xs:documentation>
+						</xs:annotation>
+					</xs:attribute>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="Wavefront">
+		<xs:annotation>
+			<xs:documentation>Wave front data</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="eye" type="WavefrontSide" maxOccurs="2">
+				<xs:annotation>
+					<xs:documentation>Eye-specific data</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:complexType>
+	<xs:complexType name="WavefrontCoefficients">
+		<xs:annotation>
+			<xs:documentation>Wave front coefficients</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="zernikes">
+				<xs:annotation>
+					<xs:documentation>Zernike coefficients</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="zc" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation>Zernike coefficient</xs:documentation>
+							</xs:annotation>
+							<xs:complexType>
+								<xs:simpleContent>
+									<xs:extension base="xs:double">
+										<xs:attribute name="coefficient" use="required">
+											<xs:annotation>
+												<xs:documentation>Depending on the notation chosen, e.g for OSA notation, the ids are enumerated 01,02,... up to the order defined (36 entries for order=7)</xs:documentation>
+											</xs:annotation>
+											<xs:simpleType>
+												<xs:restriction base="xs:string">
+													<xs:minLength value="2"/>
+													<xs:maxLength value="4"/>
+												</xs:restriction>
+											</xs:simpleType>
+										</xs:attribute>
+									</xs:extension>
+								</xs:simpleContent>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="maxOrder" type="xs:int" default="7">
+			<xs:annotation>
+				<xs:documentation>order as defined in the chosen system</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="norming" type="WavefrontNorming" default="OSA">
+			<xs:annotation>
+				<xs:documentation>method of norming the coefficients</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="notation" type="WavefrontNotation" default="OSA">
+			<xs:annotation>
+				<xs:documentation>system of enumeration of zernike coefficients</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="units" type="xs:string" default="microns">
+			<xs:annotation>
+				<xs:documentation>units in which the zernike coefficients are expressed</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+		<xs:attribute name="zernikePupilDiameter" type="xs:float" use="required">
+			<xs:annotation>
+				<xs:documentation>Diameter on which the zernike approximation is valid and on which the coefficients are calculated. May be identical to the measured pupil, or restricted to a standard value smaller than that. Value in mm.</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:complexType name="WavefrontSide">
+		<xs:annotation>
+			<xs:documentation>Wave front data for one side</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="items">
+				<xs:annotation>
+					<xs:documentation>Wavefront coefficients</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="item" maxOccurs="unbounded">
+							<xs:annotation>
+								<xs:documentation>Wavefront Coefficients for one notation / diameter</xs:documentation>
+							</xs:annotation>
+							<xs:complexType>
+								<xs:complexContent>
+									<xs:extension base="WavefrontCoefficients"/>
+								</xs:complexContent>
+							</xs:complexType>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+			<xs:element name="wavefrontSensorData" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>Data of wavefront sensor</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="wavefrontPupilCenter" type="Point" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>center of the pupil, on which the wave front has been measured. caution: these values are in absolute units with respect to  the system origin, any transformation must be applied using system configuration and calibration data!</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="wavefrontPupilDiameter" type="xs:float" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>(infimum of) diameter of measured wave front pupil, value in mm.</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="passFail" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>passfail criteria for this wavefront evaluation. Must be defined during development (may be a list of figures describing the validity of the measurement etc.)!</xs:documentation>
+							</xs:annotation>
+							<xs:complexType>
+								<xs:sequence>
+									<xs:element name="fOM" type="FOM">
+										<xs:annotation>
+											<xs:documentation>figure of merit (TBD)</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+									<xs:element name="reason" type="xs:string">
+										<xs:annotation>
+											<xs:documentation>(possoible) reason for bad WF measurement (eyelid in image, low light...)</xs:documentation>
+										</xs:annotation>
+									</xs:element>
+								</xs:sequence>
+							</xs:complexType>
+						</xs:element>
+						<xs:element name="wavefrontMeasPoints" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>List of measuring points (arraysize.x * arraysize.y entries). Value = 1, if the associated measuring point was sucessfully evaluated, 0 if not</xs:documentation>
+							</xs:annotation>
+							<xs:simpleType>
+								<xs:list itemType="xs:int"/>
+							</xs:simpleType>
+						</xs:element>
+					</xs:sequence>
+					<xs:attribute name="orientation" type="Orientation" use="optional" default="right-up">
+						<xs:annotation>
+							<xs:documentation>orientation of the wavefront sensor</xs:documentation>
+						</xs:annotation>
+					</xs:attribute>
+					<xs:attribute name="arraysize" type="xs:string" default="32 32">
+						<xs:annotation>
+							<xs:documentation>size of the microlens array, 2 values</xs:documentation>
+						</xs:annotation>
+					</xs:attribute>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+		<xs:attribute name="side" type="Side" use="required">
+			<xs:annotation>
+				<xs:documentation>Which eye?</xs:documentation>
+			</xs:annotation>
+		</xs:attribute>
+	</xs:complexType>
+	<xs:simpleType name="AdditionType">
+		<xs:annotation>
+			<xs:documentation>Addition type (near, intermediate, other)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Near"/>
+			<xs:enumeration value="Intermediate"/>
+			<xs:enumeration value="Other"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="AddressType">
+		<xs:annotation>
+			<xs:documentation>Type of address</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="CurrentOrTemporary"/>
+			<xs:enumeration value="FirmBusiness"/>
+			<xs:enumeration value="Home"/>
+			<xs:enumeration value="Mailing"/>
+			<xs:enumeration value="Office"/>
+			<xs:enumeration value="Permanent"/>
+			<xs:enumeration value="ResidenceAtBirth"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CentrationRuleHorizontal">
+		<xs:annotation>
+			<xs:documentation>Centering rule horizontal</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Far">
+				<xs:annotation>
+					<xs:documentation xml:lang="de">Horizontale Zentrierung nach Ferne</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Near">
+				<xs:annotation>
+					<xs:documentation>Horizontale Zentrierung nach Nähe</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="CentrationRuleVertical">
+		<xs:annotation>
+			<xs:documentation>Centering rule vertical</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="PrimaryPosition">
+				<xs:annotation>
+					<xs:documentation xml:lang="de">Vertikale Zentrierung nach Nullblickrichtung</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="CentreOfRotationRequirement">
+				<xs:annotation>
+					<xs:documentation xml:lang="de">Vertikale Zentrierung nach Augendrehpunktforderung</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="DropAngle">
+				<xs:annotation>
+					<xs:documentation xml:lang="de">Vertikale Zentrierung nach Nahteiltiefenwinkel (Bifokal und Trifokal)</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="HalfBoxHeight"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="ConsultationMeasurementCategory">
+		<xs:annotation>
+			<xs:appinfo>
+				<altova:exampleValues>
+					<altova:example value="ObjectiveRefraction"/>
+					<altova:example value="SubjectiveRefraction"/>
+					<altova:example value="Prescription"/>
+					<altova:example value="Centration"/>
+					<altova:example value="FinalRx"/>
+				</altova:exampleValues>
+			</xs:appinfo>
+			<xs:documentation>category for measurement in a consultation</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="ConsultationOrderStatus">
+		<xs:annotation>
+			<xs:documentation>order status in a consultation</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="None"/>
+			<xs:enumeration value="ShoppingBasket"/>
+			<xs:enumeration value="Ordered"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="DeviceType">
+		<xs:annotation>
+			<xs:appinfo>
+				<altova:exampleValues>
+					<altova:example value="i.Com"/>
+					<altova:example value="i.Com mobile"/>
+					<altova:example value="HARK"/>
+					<altova:example value="VISUREF 100"/>
+					<altova:example value="HLA"/>
+					<altova:example value="VISULENS 500"/>
+					<altova:example value="i.Profiler"/>
+					<altova:example value="i.Terminal"/>
+					<altova:example value="VISUSCREEN"/>
+					<altova:example value="VISUPLAN 500"/>
+					<altova:example value="Consultation"/>
+					<altova:example value="ARK"/>
+					<altova:example value="Topograph"/>
+					<altova:example value="DigitalPhoropter"/>
+					<altova:example value="Lensmeter"/>
+					<altova:example value="Centration"/>
+					<altova:example value="Tracer"/>
+					<altova:example value="Tonometry"/>
+				</altova:exampleValues>
+			</xs:appinfo>
+			<xs:documentation>measurement device type</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="EmailType">
+		<xs:annotation>
+			<xs:documentation>Email address type</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Internet"/>
+			<xs:enumeration value="X.400"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="FeatureName">
+		<xs:annotation>
+			<xs:documentation>Name of a feature</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="FloatE0I1">
+		<xs:annotation>
+			<xs:documentation>Float number in interval (0,1]</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:float">
+			<xs:maxInclusive value="1"/>
+			<xs:minExclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="FrameMaterials">
+		<xs:annotation>
+			<xs:documentation>Frame material (b2bOptic)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="METAL"/>
+			<xs:enumeration value="PLASTIC"/>
+			<xs:enumeration value="OPTYL"/>
+			<xs:enumeration value="NYLOR"/>
+			<xs:enumeration value="DRILLED"/>
+			<xs:enumeration value="SPECIAL"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Gender">
+		<xs:annotation>
+			<xs:documentation>Gender</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Male"/>
+			<xs:enumeration value="Female"/>
+			<xs:enumeration value="Other"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="HeightReferences">
+		<xs:annotation>
+			<xs:documentation>Vertical component of centration data measured to box or to frame (b2bOptic)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="OVERBOX"/>
+			<xs:enumeration value="OVERSHAPE"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="IPFeatures">
+		<xs:annotation>
+			<xs:documentation>Possible types of extracted features from registration images </xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="pupilContour"/>
+			<xs:enumeration value="limbusContour"/>
+			<xs:enumeration value="vesselsContour"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="IssuerFilterFlag">
+		<xs:annotation>
+			<xs:documentation>Issuer filter flag (include or exclude patients from any issuer)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="OnlyPatientsFromThisIssuer">
+				<xs:annotation>
+					<xs:documentation>The response contains only patients, which have an identifier from this issuer.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="OnlyPatientsNotFromThisIssuer">
+				<xs:annotation>
+					<xs:documentation>The response contains only patients, which don’t have any identifier from this issuer.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="KeratometryMethod">
+		<xs:annotation>
+			<xs:documentation>Method for peripheral radius (sagittal radius or tangential radius / partial top test)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Sagittal"/>
+			<xs:enumeration value="Tangential"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="KeratometryPeripheralReadingDirection">
+		<xs:annotation>
+			<xs:documentation>direction for peripheral keratometry data</xs:documentation>
+			<xs:appinfo>
+				<altova:exampleValues>
+					<altova:example value="nasal"/>
+					<altova:example value="temporal"/>
+					<altova:example value="superior"/>
+					<altova:example value="inferior"/>
+				</altova:exampleValues>
+			</xs:appinfo>
+		</xs:annotation>
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="LensSegmentType">
+		<xs:annotation>
+			<xs:documentation>Lens segment type (progressive or non progressive)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Progressive"/>
+			<xs:enumeration value="NonProgressive"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="LowVisionVisualAquity">
+		<xs:annotation>
+			<xs:documentation>Visual aquity notations for low vision</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="CountingFingers">
+				<xs:annotation>
+					<xs:documentation>Ability to count fingers at a given distance.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="HandMotion">
+				<xs:annotation>
+					<xs:documentation>Ability to distinguish a hand if it is moving or not in front of the patient's face.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="LightPerception">
+				<xs:annotation>
+					<xs:documentation>Ability to perceive any light.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="NoLightPerception">
+				<xs:annotation>
+					<xs:documentation>Inability to see any light. Total blindness.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="MeasurementCategory">
+		<xs:annotation>
+			<xs:appinfo>
+				<altova:exampleValues>
+					<altova:example value="ObjectiveRefraction"/>
+					<altova:example value="SubjectiveRefraction"/>
+					<altova:example value="Prescription"/>
+					<altova:example value="Centration"/>
+					<altova:example value="Topography"/>
+					<altova:example value="Tracer"/>
+					<altova:example value="FrameConsultion"/>
+					<altova:example value="FinalRx"/>
+					<altova:example value="Tonometry"/>
+				</altova:exampleValues>
+			</xs:appinfo>
+			<xs:documentation>Measurement category</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="MeasurementDataType">
+		<xs:annotation>
+			<xs:appinfo>
+				<altova:exampleValues>
+					<altova:example value="ObjectiveRefraction"/>
+					<altova:example value="Wavefront"/>
+					<altova:example value="Keratometry"/>
+					<altova:example value="Topography"/>
+					<altova:example value="SubjectiveRefraction"/>
+					<altova:example value="VisualAcuity"/>
+					<altova:example value="Prescription"/>
+					<altova:example value="PrescriptionLens"/>
+					<altova:example value="FrontPicture"/>
+					<altova:example value="SidePicture"/>
+					<altova:example value="RightPicture"/>
+					<altova:example value="LeftPicture"/>
+					<altova:example value="FramePicture"/>
+					<altova:example value="CentrationRaw"/>
+					<altova:example value="Centration"/>
+					<altova:example value="Frame"/>
+					<altova:example value="CentrationLens"/>
+					<altova:example value="CentrationReviewPicture"/>
+					<altova:example value="Tracer"/>
+					<altova:example value="Tonometry"/>
+					<altova:example value="RegistrationImage"/>
+					<altova:example value="DeviceSpecificData"/>
+				</altova:exampleValues>
+			</xs:appinfo>
+			<xs:documentation>Measurement data type</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="MeasurementSource">
+		<xs:annotation>
+			<xs:documentation>Measurement source</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Device"/>
+			<xs:enumeration value="PMS"/>
+			<xs:enumeration value="Manual"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="OCReferences">
+		<xs:annotation>
+			<xs:documentation>centration data for far or for near (b2bOptic)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="FAR"/>
+			<xs:enumeration value="NEAR"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Optotype">
+		<xs:annotation>
+			<xs:appinfo>
+				<altova:exampleValues>
+					<altova:example value="Letters"/>
+					<altova:example value="Numbers"/>
+					<altova:example value="Pictures"/>
+					<altova:example value="TumblingE"/>
+					<altova:example value="LandoltC"/>
+				</altova:exampleValues>
+			</xs:appinfo>
+			<xs:documentation>Optotypes</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="String16"/>
+	</xs:simpleType>
+	<xs:simpleType name="OptotypePresentation">
+		<xs:annotation>
+			<xs:documentation>Optotype presentations</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Single"/>
+			<xs:enumeration value="Multiple"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Orientation">
+		<xs:annotation>
+			<xs:documentation>Orientation of image coordinate system. Two predicates: first specifies direction of x-axis, second specifies direction of y-axis."right-up" means normal first cartesian quadrant with the origin down on the left; "right-down" means the origin is in the top left corner, and y vaues increase downwards.</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="right-up"/>
+			<xs:enumeration value="right-down"/>
+			<xs:enumeration value="left-up"/>
+			<xs:enumeration value="left-down"/>
+			<xs:enumeration value="up-right"/>
+			<xs:enumeration value="up-left"/>
+			<xs:enumeration value="down-right"/>
+			<xs:enumeration value="down-left"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PatientNameType">
+		<xs:annotation>
+			<xs:documentation>Type of patient name</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Alphabetic"/>
+			<xs:enumeration value="Ideographic"/>
+			<xs:enumeration value="Phonetic"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PatientSortOrder">
+		<xs:annotation>
+			<xs:documentation>Sort order for PatientList</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="FamilyGivenDoB">
+				<xs:annotation>
+					<xs:documentation>Alphanumerical: family name, given name, date of birth (oldest first)</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="GivenFamiliyDoB">
+				<xs:annotation>
+					<xs:documentation>Alphanumerical: given name, family name, date of birth (oldest first).</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="ActivationTimeStamp">
+				<xs:annotation>
+					<xs:documentation>By activation time stamp (youngest first).</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PhoneNumberPart">
+		<xs:annotation>
+			<xs:documentation>Part of telephone number</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:pattern value="[0-9]+"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PictureFormat">
+		<xs:annotation>
+			<xs:documentation>Picture format</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="JPG"/>
+			<xs:enumeration value="PNG"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PrescriptionType">
+		<xs:annotation>
+			<xs:documentation>Type of prescription</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Far"/>
+			<xs:enumeration value="Near"/>
+			<xs:enumeration value="Intermediate"/>
+			<xs:enumeration value="Other"/>
+			<xs:enumeration value="FarNear"/>
+			<xs:enumeration value="FarIntermediate"/>
+			<xs:enumeration value="FarOther"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="PrismSlope">
+		<xs:annotation>
+			<xs:documentation>Prism slope</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="POSTERIOR"/>
+			<xs:enumeration value="ANTERIOR"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RefractionType">
+		<xs:annotation>
+			<xs:documentation>Refraction type (far, near, intermediate, other)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Far"/>
+			<xs:enumeration value="Near"/>
+			<xs:enumeration value="Intermediate"/>
+			<xs:enumeration value="Other"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="RegImageTypes">
+		<xs:annotation>
+			<xs:documentation> Possible Types of registration images</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="RBP"/>
+			<xs:enumeration value="RBS"/>
+			<xs:enumeration value="plain"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="Side">
+		<xs:annotation>
+			<xs:documentation>RIGHT or LEFT</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Right"/>
+			<xs:enumeration value="Left"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SideVisualAcuity">
+		<xs:annotation>
+			<xs:documentation>Binocular, Right, Left</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Right">
+				<xs:annotation>
+					<xs:documentation>OD oculus dexter</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Left">
+				<xs:annotation>
+					<xs:documentation>OS oculus sinister</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Binocular">
+				<xs:annotation>
+					<xs:documentation>OU oculi uterque</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="String16">
+		<xs:annotation>
+			<xs:documentation>String with min 1 and max 16 chars</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:maxLength value="16"/>
+			<xs:minLength value="1"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="String64">
+		<xs:annotation>
+			<xs:documentation>String with min 1 and max 64 chars</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:minLength value="1"/>
+			<xs:maxLength value="64"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="String64Empty">
+		<xs:annotation>
+			<xs:documentation>String with min 0 and max 64 chars</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:minLength value="0"/>
+			<xs:maxLength value="64"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="StringFilterType">
+		<xs:annotation>
+			<xs:documentation>Filtertype für string</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Exact">
+				<xs:annotation>
+					<xs:documentation>Returns all data, which are exact equal to the value</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="StartsWith">
+				<xs:annotation>
+					<xs:documentation>Returns all data, which starts with the value.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Contains">
+				<xs:annotation>
+					<xs:documentation>Returns all data, which contains the value.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="SubFeatureName">
+		<xs:annotation>
+			<xs:documentation>Name of a sub feature</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="TelecommunicationsEquipmentType">
+		<xs:annotation>
+			<xs:documentation>Type of telecommunication equipment</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Telephone"/>
+			<xs:enumeration value="CellularPhone"/>
+			<xs:enumeration value="Fax"/>
+			<xs:enumeration value="Modem"/>
+			<xs:enumeration value="Beeper"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TelecommunicationsUseCode">
+		<xs:annotation>
+			<xs:documentation>Type of telecommunication use</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="PrimaryResidenceNumber"/>
+			<xs:enumeration value="WorkNumber"/>
+			<xs:enumeration value="VacationHomeNumber"/>
+			<xs:enumeration value="OtherResidenceNumber"/>
+			<xs:enumeration value="AnsweringServiceNumber"/>
+			<xs:enumeration value="BeeperNumber"/>
+			<xs:enumeration value="EmergencyNumber"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TimeInterval">
+		<xs:annotation>
+			<xs:documentation>Time interval (string ISO8601)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="TracerBinaryFormat">
+		<xs:annotation>
+			<xs:documentation>Tracer format (b2bOptic)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="DLL BRIOT"/>
+			<xs:enumeration value="DVI"/>
+			<xs:enumeration value="GT3000"/>
+			<xs:enumeration value="MO1"/>
+			<xs:enumeration value="NIDEK"/>
+			<xs:enumeration value="OMA3.02"/>
+			<xs:enumeration value="PHI"/>
+			<xs:enumeration value="T4"/>
+			<xs:enumeration value="WECO"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TracerType">
+		<xs:annotation>
+			<xs:documentation>Tracer type (b2bOptic)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="Hoya 3DFT"/>
+			<xs:enumeration value="Hoya GT1000"/>
+			<xs:enumeration value="Hoya GT3000"/>
+			<xs:enumeration value="Hoya GT3000 OMA"/>
+			<xs:enumeration value="Hoya UT1000"/>
+			<xs:enumeration value="Essilor Gamma"/>
+			<xs:enumeration value="Essilor PHI PCCOM"/>
+			<xs:enumeration value="Essilor PHI OMA"/>
+			<xs:enumeration value="Essilor Kappa PCCOM"/>
+			<xs:enumeration value="Essilor Kappa OMA"/>
+			<xs:enumeration value="National Optronics 4T"/>
+			<xs:enumeration value="Briot ScanfomNet I"/>
+			<xs:enumeration value="Briot ScanfomNet II"/>
+			<xs:enumeration value="Weco 3DFT+"/>
+			<xs:enumeration value="Weco Trace II"/>
+			<xs:enumeration value="Weco Trace III"/>
+			<xs:enumeration value="Nidek LT700"/>
+			<xs:enumeration value="Nidek LT900"/>
+			<xs:enumeration value="Nidek LT900 OMA"/>
+			<xs:enumeration value="Nidek LT1000"/>
+			<xs:enumeration value="Indo NDK"/>
+			<xs:enumeration value="Indo OMA"/>
+			<xs:enumeration value="Topcon FR50"/>
+			<xs:enumeration value="Takubomatic FD80"/>
+			<xs:enumeration value="Unknown"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="TransmittanceValue">
+		<xs:annotation>
+			<xs:documentation>UV transmittance value in range [0, 1)</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:float">
+			<xs:maxExclusive value="1"/>
+			<xs:minInclusive value="0"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="VisualAcuityBackgroundColor">
+		<xs:annotation>
+			<xs:appinfo>
+				<altova:exampleValues>
+					<altova:example value="Red"/>
+					<altova:example value="Green"/>
+					<altova:example value="White"/>
+					<altova:example value="RedGreenSplit"/>
+					<altova:example value="Black"/>
+				</altova:exampleValues>
+			</xs:appinfo>
+			<xs:documentation>Background color for visual acuity measurement</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="String16"/>
+	</xs:simpleType>
+	<xs:simpleType name="VisualAcuityType">
+		<xs:annotation>
+			<xs:documentation>Visual acuity type</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string">
+			<xs:enumeration value="AutoRefraction">
+				<xs:annotation>
+					<xs:documentation>A patient's vision with the correction measured by an autorefractor in place.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Habitual">
+				<xs:annotation>
+					<xs:documentation>A patient's vision with whichever vision correction the patient customarily wears.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="Prescription">
+				<xs:annotation>
+					<xs:documentation>A patient's vision with the final spectacle prescription in place.</xs:documentation>
+				</xs:annotation>
+			</xs:enumeration>
+			<xs:enumeration value="PotentialAcuityMeter"/>
+			<xs:enumeration value="BestCorrected"/>
+			<xs:enumeration value="Uncorrected"/>
+			<xs:enumeration value="Pinhole"/>
+			<xs:enumeration value="BrightnessAcuityTesting"/>
+			<xs:enumeration value="SubjectiveRefraction"/>
+		</xs:restriction>
+	</xs:simpleType>
+	<xs:simpleType name="WavefrontNorming">
+		<xs:annotation>
+			<xs:appinfo>
+				<altova:exampleValues>
+					<altova:example value="OSA"/>
+				</altova:exampleValues>
+			</xs:appinfo>
+			<xs:documentation>Norming of wave front coefficents</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:simpleType name="WavefrontNotation">
+		<xs:annotation>
+			<xs:appinfo>
+				<altova:exampleValues>
+					<altova:example value="OSA"/>
+				</altova:exampleValues>
+			</xs:appinfo>
+			<xs:documentation>Notation of wave front coefficents</xs:documentation>
+		</xs:annotation>
+		<xs:restriction base="xs:string"/>
+	</xs:simpleType>
+	<xs:group name="MeasurementFilter">
+		<xs:annotation>
+			<xs:documentation>Measurement filter data for list requests</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="measurementContentFilter" type="MeasurementContentFilter" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The response contains only patients, which have any measurements, which match to the contenFilter.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="measurementTimeInterval" type="TimeInterval" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The response contains only patients, which have any measurements in this UTC time interval.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:group>
+	<xs:group name="PageRequestData">
+		<xs:annotation>
+			<xs:documentation>Paging data for list requests</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="startIndex" type="xs:int" default="0" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>If necessary, the list will be split in several pages. The parameter is the index of the first record for the returned page. The response returns the start index of the next record. If the response returns -1, there is not any furthermore record. It is possible, that the response returns an index, for that don’t exists any record. In this case, the next call returns an empty list and -1. The first record has the index 0.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="maximumNumber" type="xs:int" default="100" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>The parameter set the maximum number of records, which should be returned. The device can return lesser records, even if there are furthermore records.</xs:documentation>
+				</xs:annotation>
+			</xs:element>
+		</xs:sequence>
+	</xs:group>
+	<xs:group name="VisualAcuityValue">
+		<xs:annotation>
+			<xs:documentation>Visual acuity value</xs:documentation>
+		</xs:annotation>
+		<xs:sequence>
+			<xs:element name="decimalVisualAcuity" type="xs:float">
+				<xs:annotation>
+					<xs:documentation>A patient's visual acuity specified in decimal. The value is derived from two vales in a fraction where the numerator of a fraction is the nominal distance to the chart that the patient is reading. The denominator represents the line of smallest optotypes of which the patient can see more than half. Typical examples: reference standard is 1, severe vision loss is 0.1. </xs:documentation>
+				</xs:annotation>
+			</xs:element>
+			<xs:element name="modifier" minOccurs="0">
+				<xs:annotation>
+					<xs:documentation>When the modifier values are zero, the values are not typically displayed to the user.</xs:documentation>
+				</xs:annotation>
+				<xs:complexType>
+					<xs:sequence>
+						<xs:element name="value1" type="xs:int">
+							<xs:annotation>
+								<xs:documentation>Used to indicate that the patient missed letters on the line referenced, or saw additional letters on the next smaller line.</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+						<xs:element name="value2" type="xs:int" minOccurs="0">
+							<xs:annotation>
+								<xs:documentation>The second value is a value which in combination with the first value indicates that the patient both saw additional letters on the next smaller line and missed letters on the line referenced.</xs:documentation>
+							</xs:annotation>
+						</xs:element>
+					</xs:sequence>
+				</xs:complexType>
+			</xs:element>
+		</xs:sequence>
+	</xs:group>
+</xs:schema>
